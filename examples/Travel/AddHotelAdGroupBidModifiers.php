@@ -28,8 +28,8 @@ use Google\Ads\GoogleAds\Lib\V26\GoogleAdsClientBuilder;
 use Google\Ads\GoogleAds\Lib\V26\GoogleAdsException;
 use Google\Ads\GoogleAds\Lib\OAuth2TokenBuilder;
 use Google\Ads\GoogleAds\Util\V26\ResourceNames;
-use Google\Ads\GoogleAds\V26\Common\HotelCheckInDayInfo;
-use Google\Ads\GoogleAds\V26\Common\HotelLengthOfStayInfo;
+use Google\Ads\GoogleAds\V26\Common\LengthOfBookingInfo;
+use Google\Ads\GoogleAds\V26\Common\StartDayOfWeekInfo;
 use Google\Ads\GoogleAds\V26\Enums\DayOfWeekEnum\DayOfWeek;
 use Google\Ads\GoogleAds\V26\Errors\GoogleAdsError;
 use Google\Ads\GoogleAds\V26\Resources\AdGroupBidModifier;
@@ -38,8 +38,8 @@ use Google\Ads\GoogleAds\V26\Services\MutateAdGroupBidModifiersRequest;
 use Google\ApiCore\ApiException;
 
 /**
- * This example shows how to add ad group bid modifiers to a hotel ad group based on hotel check-in
- * day and hotel length of stay.
+ * This example shows how to add ad group bid modifiers to a hotel ad group based on check-in
+ * day and length of booking.
  */
 class AddHotelAdGroupBidModifiers
 {
@@ -117,12 +117,12 @@ class AddHotelAdGroupBidModifiers
     ) {
         $operations = [];
 
-        // 1) Creates an ad group bid modifier based on the hotel check-in day.
+        // 1) Creates an ad group bid modifier based on the check-in day.
         $checkInDayAdGroupBidModifier = new AdGroupBidModifier(
             [
             // Sets the ad group.
             'ad_group' => ResourceNames::forAdGroup($customerId, $adGroupId),
-            'hotel_check_in_day' => new HotelCheckInDayInfo(
+            'start_day_of_week' => new StartDayOfWeekInfo(
                 [
                 'day_of_week' => DayOfWeek::MONDAY
                 ]
@@ -137,16 +137,16 @@ class AddHotelAdGroupBidModifiers
         $checkInDayAdGroupBidModifierOperation->setCreate($checkInDayAdGroupBidModifier);
         $operations[] = $checkInDayAdGroupBidModifierOperation;
 
-        // 2) Creates an ad group bid modifier based on the hotel length of stay.
-        $lengthOfStayAdGroupBidModifier = new AdGroupBidModifier(
+        // 2) Creates an ad group bid modifier based on the length of booking.
+        $lengthOfBookingAdGroupBidModifier = new AdGroupBidModifier(
             [
             // Sets the ad group.
             'ad_group' => ResourceNames::forAdGroup($customerId, $adGroupId),
-            // Creates the hotel length of stay info.
-            'hotel_length_of_stay' => new HotelLengthOfStayInfo(
+            // Creates the length of booking info.
+            'length_of_booking' => new LengthOfBookingInfo(
                 [
-                'min_nights' => 3,
-                'max_nights' => 7,
+                'min_days' => 3,
+                'max_days' => 7,
                 ]
             ),
             // Sets the bid modifier value to 170%.
@@ -155,11 +155,11 @@ class AddHotelAdGroupBidModifiers
         );
 
         // Creates an ad group bid modifier operation.
-        $lengthOfStayAdGroupBidModifierOperation = new AdGroupBidModifierOperation();
-        $lengthOfStayAdGroupBidModifierOperation->setCreate(
-            $lengthOfStayAdGroupBidModifier
+        $lengthOfBookingAdGroupBidModifierOperation = new AdGroupBidModifierOperation();
+        $lengthOfBookingAdGroupBidModifierOperation->setCreate(
+            $lengthOfBookingAdGroupBidModifier
         );
-        $operations[] = $lengthOfStayAdGroupBidModifierOperation;
+        $operations[] = $lengthOfBookingAdGroupBidModifierOperation;
 
         // Issues a mutate request to add an ad group bid modifiers.
         $adGroupBidModifierServiceClient = $googleAdsClient->getAdGroupBidModifierServiceClient();

@@ -868,6 +868,12 @@ class GoogleAdsRow extends \Google\Protobuf\Internal\Message
      */
     protected $parental_status_view = null;
     /**
+     * The Partner Match user list view referenced in the query.
+     *
+     * Generated from protobuf field <code>.google.ads.googleads.v26.resources.PartnerMatchUserListView partner_match_user_list_view = 270;</code>
+     */
+    protected $partner_match_user_list_view = null;
+    /**
      * The per store view referenced in the query.
      *
      * Generated from protobuf field <code>.google.ads.googleads.v26.resources.PerStoreView per_store_view = 198;</code>
@@ -1458,6 +1464,8 @@ class GoogleAdsRow extends \Google\Protobuf\Internal\Message
      *           The qualifying question referenced in the query.
      *     @type \Google\Ads\GoogleAds\V26\Resources\ParentalStatusView $parental_status_view
      *           The parental status view referenced in the query.
+     *     @type \Google\Ads\GoogleAds\V26\Resources\PartnerMatchUserListView $partner_match_user_list_view
+     *           The Partner Match user list view referenced in the query.
      *     @type \Google\Ads\GoogleAds\V26\Resources\PerStoreView $per_store_view
      *           The per store view referenced in the query.
      *     @type \Google\Ads\GoogleAds\V26\Resources\PerformanceMaxPlacementView $performance_max_placement_view
@@ -6673,6 +6681,42 @@ class GoogleAdsRow extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkMessage($var, \Google\Ads\GoogleAds\V26\Resources\ParentalStatusView::class);
         $this->parental_status_view = $var;
+
+        return $this;
+    }
+
+    /**
+     * The Partner Match user list view referenced in the query.
+     *
+     * Generated from protobuf field <code>.google.ads.googleads.v26.resources.PartnerMatchUserListView partner_match_user_list_view = 270;</code>
+     * @return \Google\Ads\GoogleAds\V26\Resources\PartnerMatchUserListView|null
+     */
+    public function getPartnerMatchUserListView()
+    {
+        return $this->partner_match_user_list_view;
+    }
+
+    public function hasPartnerMatchUserListView()
+    {
+        return isset($this->partner_match_user_list_view);
+    }
+
+    public function clearPartnerMatchUserListView()
+    {
+        unset($this->partner_match_user_list_view);
+    }
+
+    /**
+     * The Partner Match user list view referenced in the query.
+     *
+     * Generated from protobuf field <code>.google.ads.googleads.v26.resources.PartnerMatchUserListView partner_match_user_list_view = 270;</code>
+     * @param \Google\Ads\GoogleAds\V26\Resources\PartnerMatchUserListView $var
+     * @return $this
+     */
+    public function setPartnerMatchUserListView($var)
+    {
+        GPBUtil::checkMessage($var, \Google\Ads\GoogleAds\V26\Resources\PartnerMatchUserListView::class);
+        $this->partner_match_user_list_view = $var;
 
         return $this;
     }

@@ -72,15 +72,26 @@ class Forecast extends \Google\Protobuf\Internal\Message
      */
     private $effective_frequency_breakdowns;
     /**
-     * Number of unique people reached that exactly matches the Targeting
-     * including co-viewers.
+     * Number of unique people reached at least
+     * GenerateReachForecastRequest.min_effective_frequency or
+     * GenerateReachForecastRequest.effective_frequency_limit times that exactly
+     * matches the Targeting including co-viewers.
+     * Note that a minimum number of unique people must be reached in order for
+     * data to be reported. If the minimum number is not met, the
+     * on_target_coview_reach value will be rounded to 0.
      *
      * Generated from protobuf field <code>optional int64 on_target_coview_reach = 11;</code>
      */
     protected $on_target_coview_reach = null;
     /**
-     * Number of unique people reached including co-viewers. This includes
-     * people that may fall outside the specified Targeting.
+     * Number of unique people reached at least
+     * GenerateReachForecastRequest.min_effective_frequency or
+     * GenerateReachForecastRequest.effective_frequency_limit times including
+     * co-viewers. This includes people that may fall outside the specified
+     * Targeting.
+     * Note that a minimum number of unique people must be reached in order for
+     * data to be reported. If the minimum number is not met, the
+     * total_coview_reach value will be rounded to 0.
      *
      * Generated from protobuf field <code>optional int64 total_coview_reach = 12;</code>
      */
@@ -102,7 +113,8 @@ class Forecast extends \Google\Protobuf\Internal\Message
     protected $total_coview_impressions = null;
     /**
      * The number of conversions.
-     * This metric is only available for DEMAND_GEN plannable products.
+     * This metric is only available for DEMAND_GEN_MAX_CONVERSIONS, or for
+     * DEMAND_GEN_MAX_CLICKS when PlannedProduct.conversion_rate is set.
      * See https://support.google.com/google-ads/answer/2375431 for
      * more information on conversions.
      *
@@ -168,11 +180,22 @@ class Forecast extends \Google\Protobuf\Internal\Message
      *           GenerateReachForecastRequest.effective_frequency_limit. If no
      *           effective_frequency_limit was set, this list will be empty.
      *     @type int|string $on_target_coview_reach
-     *           Number of unique people reached that exactly matches the Targeting
-     *           including co-viewers.
+     *           Number of unique people reached at least
+     *           GenerateReachForecastRequest.min_effective_frequency or
+     *           GenerateReachForecastRequest.effective_frequency_limit times that exactly
+     *           matches the Targeting including co-viewers.
+     *           Note that a minimum number of unique people must be reached in order for
+     *           data to be reported. If the minimum number is not met, the
+     *           on_target_coview_reach value will be rounded to 0.
      *     @type int|string $total_coview_reach
-     *           Number of unique people reached including co-viewers. This includes
-     *           people that may fall outside the specified Targeting.
+     *           Number of unique people reached at least
+     *           GenerateReachForecastRequest.min_effective_frequency or
+     *           GenerateReachForecastRequest.effective_frequency_limit times including
+     *           co-viewers. This includes people that may fall outside the specified
+     *           Targeting.
+     *           Note that a minimum number of unique people must be reached in order for
+     *           data to be reported. If the minimum number is not met, the
+     *           total_coview_reach value will be rounded to 0.
      *     @type int|string $on_target_coview_impressions
      *           Number of ad impressions that exactly matches the Targeting including
      *           co-viewers.
@@ -182,7 +205,8 @@ class Forecast extends \Google\Protobuf\Internal\Message
      *           insufficient information on signed-in users.
      *     @type float $conversions
      *           The number of conversions.
-     *           This metric is only available for DEMAND_GEN plannable products.
+     *           This metric is only available for DEMAND_GEN_MAX_CONVERSIONS, or for
+     *           DEMAND_GEN_MAX_CLICKS when PlannedProduct.conversion_rate is set.
      *           See https://support.google.com/google-ads/answer/2375431 for
      *           more information on conversions.
      *     @type int|string $trueview_views
@@ -450,8 +474,13 @@ class Forecast extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Number of unique people reached that exactly matches the Targeting
-     * including co-viewers.
+     * Number of unique people reached at least
+     * GenerateReachForecastRequest.min_effective_frequency or
+     * GenerateReachForecastRequest.effective_frequency_limit times that exactly
+     * matches the Targeting including co-viewers.
+     * Note that a minimum number of unique people must be reached in order for
+     * data to be reported. If the minimum number is not met, the
+     * on_target_coview_reach value will be rounded to 0.
      *
      * Generated from protobuf field <code>optional int64 on_target_coview_reach = 11;</code>
      * @return int|string
@@ -472,8 +501,13 @@ class Forecast extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Number of unique people reached that exactly matches the Targeting
-     * including co-viewers.
+     * Number of unique people reached at least
+     * GenerateReachForecastRequest.min_effective_frequency or
+     * GenerateReachForecastRequest.effective_frequency_limit times that exactly
+     * matches the Targeting including co-viewers.
+     * Note that a minimum number of unique people must be reached in order for
+     * data to be reported. If the minimum number is not met, the
+     * on_target_coview_reach value will be rounded to 0.
      *
      * Generated from protobuf field <code>optional int64 on_target_coview_reach = 11;</code>
      * @param int|string $var
@@ -488,8 +522,14 @@ class Forecast extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Number of unique people reached including co-viewers. This includes
-     * people that may fall outside the specified Targeting.
+     * Number of unique people reached at least
+     * GenerateReachForecastRequest.min_effective_frequency or
+     * GenerateReachForecastRequest.effective_frequency_limit times including
+     * co-viewers. This includes people that may fall outside the specified
+     * Targeting.
+     * Note that a minimum number of unique people must be reached in order for
+     * data to be reported. If the minimum number is not met, the
+     * total_coview_reach value will be rounded to 0.
      *
      * Generated from protobuf field <code>optional int64 total_coview_reach = 12;</code>
      * @return int|string
@@ -510,8 +550,14 @@ class Forecast extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Number of unique people reached including co-viewers. This includes
-     * people that may fall outside the specified Targeting.
+     * Number of unique people reached at least
+     * GenerateReachForecastRequest.min_effective_frequency or
+     * GenerateReachForecastRequest.effective_frequency_limit times including
+     * co-viewers. This includes people that may fall outside the specified
+     * Targeting.
+     * Note that a minimum number of unique people must be reached in order for
+     * data to be reported. If the minimum number is not met, the
+     * total_coview_reach value will be rounded to 0.
      *
      * Generated from protobuf field <code>optional int64 total_coview_reach = 12;</code>
      * @param int|string $var
@@ -605,7 +651,8 @@ class Forecast extends \Google\Protobuf\Internal\Message
 
     /**
      * The number of conversions.
-     * This metric is only available for DEMAND_GEN plannable products.
+     * This metric is only available for DEMAND_GEN_MAX_CONVERSIONS, or for
+     * DEMAND_GEN_MAX_CLICKS when PlannedProduct.conversion_rate is set.
      * See https://support.google.com/google-ads/answer/2375431 for
      * more information on conversions.
      *
@@ -629,7 +676,8 @@ class Forecast extends \Google\Protobuf\Internal\Message
 
     /**
      * The number of conversions.
-     * This metric is only available for DEMAND_GEN plannable products.
+     * This metric is only available for DEMAND_GEN_MAX_CONVERSIONS, or for
+     * DEMAND_GEN_MAX_CLICKS when PlannedProduct.conversion_rate is set.
      * See https://support.google.com/google-ads/answer/2375431 for
      * more information on conversions.
      *

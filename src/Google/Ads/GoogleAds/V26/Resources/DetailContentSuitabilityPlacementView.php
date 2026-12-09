@@ -9,7 +9,19 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
- * A detail content suitability placement view.
+ * A view for reviewing content suitability across specific placements where
+ * your ads showed, aggregated at the detail level (specific webpage URLs,
+ * mobile applications, and YouTube videos).
+ * This view returns impressions only. Unlike `detail_placement_view`, it
+ * is designed for brand safety and content suitability review and includes
+ * both targetable and non-targetable placements where your ads served, such as
+ * websites on the Search Partners Network and adjacent organic videos on
+ * feed surfaces like YouTube Shorts (where both the preceding and following
+ * videos may be reported).
+ * Offers a more granular breakdown compared to
+ * `group_content_suitability_placement_view`, which aggregates placements at
+ * the domain and YouTube channel level. Low-traffic placements that do not
+ * meet minimum impression or interaction thresholds may be excluded.
  *
  * Generated from protobuf message <code>google.ads.googleads.v26.resources.DetailContentSuitabilityPlacementView</code>
  */
@@ -25,29 +37,38 @@ class DetailContentSuitabilityPlacementView extends \Google\Protobuf\Internal\Me
      */
     protected $resource_name = '';
     /**
-     * Output only. The display name is URL for websites, YouTube video name for
-     * YouTube videos, and translated mobile app name for mobile apps.
+     * Output only. The human-readable display name of the placement: webpage URL
+     * for websites (for example, `http://www.example.com/page`), video title for
+     * YouTube videos (for example, `My Video Title`), or localized app name for
+     * mobile applications (for example, `Example App`).
      *
      * Generated from protobuf field <code>string display_name = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      */
     protected $display_name = '';
     /**
-     * Output only. The automatic placement string at detail level, for example.
-     * website url, mobile application id, or a YouTube video id.
+     * Output only. The detail-level placement identifier: webpage URL for
+     * websites (for example, `http://www.example.com/page`), mobile application
+     * ID for mobile apps (for example, `mobileapp::2-com.example.app`), or
+     * YouTube video ID for YouTube videos (for example, `wtLJPvx7-ys`).
      *
      * Generated from protobuf field <code>string placement = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      */
     protected $placement = '';
     /**
-     * Output only. Represents the type of the placement, for example, Website,
-     * YouTubeVideo and MobileApplication.
+     * Output only. The type of the placement, such as `WEBSITE`, `YOUTUBE_VIDEO`,
+     * or `MOBILE_APPLICATION`.
      *
      * Generated from protobuf field <code>.google.ads.googleads.v26.enums.PlacementTypeEnum.PlacementType placement_type = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      */
     protected $placement_type = 0;
     /**
-     * Output only. URL of the placement, for example, website, link to the mobile
-     * application in app store, or a YouTube video URL.
+     * Output only. URL of the placement. This is a historical reporting field and
+     * does not indicate a targeting rule or guarantee that ads will serve on this
+     * URL in the future. Examples: webpage URL for websites (for example,
+     * `http://www.example.com/page`), app store link for mobile apps (for
+     * example, `https://play.google.com/store/apps/details?id=com.example.app`
+     * or `https://itunes.apple.com/us/app/id123456789`), or YouTube video URL
+     * for YouTube videos (for example, `youtube.com/video/wtLJPvx7-ys`).
      *
      * Generated from protobuf field <code>string target_url = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      */
@@ -65,17 +86,26 @@ class DetailContentSuitabilityPlacementView extends \Google\Protobuf\Internal\Me
      *           form:
      *           `customers/{customer_id}/detailContentSuitabilityPlacementViews/{placement_fingerprint}`
      *     @type string $display_name
-     *           Output only. The display name is URL for websites, YouTube video name for
-     *           YouTube videos, and translated mobile app name for mobile apps.
+     *           Output only. The human-readable display name of the placement: webpage URL
+     *           for websites (for example, `http://www.example.com/page`), video title for
+     *           YouTube videos (for example, `My Video Title`), or localized app name for
+     *           mobile applications (for example, `Example App`).
      *     @type string $placement
-     *           Output only. The automatic placement string at detail level, for example.
-     *           website url, mobile application id, or a YouTube video id.
+     *           Output only. The detail-level placement identifier: webpage URL for
+     *           websites (for example, `http://www.example.com/page`), mobile application
+     *           ID for mobile apps (for example, `mobileapp::2-com.example.app`), or
+     *           YouTube video ID for YouTube videos (for example, `wtLJPvx7-ys`).
      *     @type int $placement_type
-     *           Output only. Represents the type of the placement, for example, Website,
-     *           YouTubeVideo and MobileApplication.
+     *           Output only. The type of the placement, such as `WEBSITE`, `YOUTUBE_VIDEO`,
+     *           or `MOBILE_APPLICATION`.
      *     @type string $target_url
-     *           Output only. URL of the placement, for example, website, link to the mobile
-     *           application in app store, or a YouTube video URL.
+     *           Output only. URL of the placement. This is a historical reporting field and
+     *           does not indicate a targeting rule or guarantee that ads will serve on this
+     *           URL in the future. Examples: webpage URL for websites (for example,
+     *           `http://www.example.com/page`), app store link for mobile apps (for
+     *           example, `https://play.google.com/store/apps/details?id=com.example.app`
+     *           or `https://itunes.apple.com/us/app/id123456789`), or YouTube video URL
+     *           for YouTube videos (for example, `youtube.com/video/wtLJPvx7-ys`).
      * }
      */
     public function __construct($data = NULL) {
@@ -116,8 +146,10 @@ class DetailContentSuitabilityPlacementView extends \Google\Protobuf\Internal\Me
     }
 
     /**
-     * Output only. The display name is URL for websites, YouTube video name for
-     * YouTube videos, and translated mobile app name for mobile apps.
+     * Output only. The human-readable display name of the placement: webpage URL
+     * for websites (for example, `http://www.example.com/page`), video title for
+     * YouTube videos (for example, `My Video Title`), or localized app name for
+     * mobile applications (for example, `Example App`).
      *
      * Generated from protobuf field <code>string display_name = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      * @return string
@@ -128,8 +160,10 @@ class DetailContentSuitabilityPlacementView extends \Google\Protobuf\Internal\Me
     }
 
     /**
-     * Output only. The display name is URL for websites, YouTube video name for
-     * YouTube videos, and translated mobile app name for mobile apps.
+     * Output only. The human-readable display name of the placement: webpage URL
+     * for websites (for example, `http://www.example.com/page`), video title for
+     * YouTube videos (for example, `My Video Title`), or localized app name for
+     * mobile applications (for example, `Example App`).
      *
      * Generated from protobuf field <code>string display_name = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      * @param string $var
@@ -144,8 +178,10 @@ class DetailContentSuitabilityPlacementView extends \Google\Protobuf\Internal\Me
     }
 
     /**
-     * Output only. The automatic placement string at detail level, for example.
-     * website url, mobile application id, or a YouTube video id.
+     * Output only. The detail-level placement identifier: webpage URL for
+     * websites (for example, `http://www.example.com/page`), mobile application
+     * ID for mobile apps (for example, `mobileapp::2-com.example.app`), or
+     * YouTube video ID for YouTube videos (for example, `wtLJPvx7-ys`).
      *
      * Generated from protobuf field <code>string placement = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      * @return string
@@ -156,8 +192,10 @@ class DetailContentSuitabilityPlacementView extends \Google\Protobuf\Internal\Me
     }
 
     /**
-     * Output only. The automatic placement string at detail level, for example.
-     * website url, mobile application id, or a YouTube video id.
+     * Output only. The detail-level placement identifier: webpage URL for
+     * websites (for example, `http://www.example.com/page`), mobile application
+     * ID for mobile apps (for example, `mobileapp::2-com.example.app`), or
+     * YouTube video ID for YouTube videos (for example, `wtLJPvx7-ys`).
      *
      * Generated from protobuf field <code>string placement = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      * @param string $var
@@ -172,8 +210,8 @@ class DetailContentSuitabilityPlacementView extends \Google\Protobuf\Internal\Me
     }
 
     /**
-     * Output only. Represents the type of the placement, for example, Website,
-     * YouTubeVideo and MobileApplication.
+     * Output only. The type of the placement, such as `WEBSITE`, `YOUTUBE_VIDEO`,
+     * or `MOBILE_APPLICATION`.
      *
      * Generated from protobuf field <code>.google.ads.googleads.v26.enums.PlacementTypeEnum.PlacementType placement_type = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      * @return int
@@ -184,8 +222,8 @@ class DetailContentSuitabilityPlacementView extends \Google\Protobuf\Internal\Me
     }
 
     /**
-     * Output only. Represents the type of the placement, for example, Website,
-     * YouTubeVideo and MobileApplication.
+     * Output only. The type of the placement, such as `WEBSITE`, `YOUTUBE_VIDEO`,
+     * or `MOBILE_APPLICATION`.
      *
      * Generated from protobuf field <code>.google.ads.googleads.v26.enums.PlacementTypeEnum.PlacementType placement_type = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      * @param int $var
@@ -200,8 +238,13 @@ class DetailContentSuitabilityPlacementView extends \Google\Protobuf\Internal\Me
     }
 
     /**
-     * Output only. URL of the placement, for example, website, link to the mobile
-     * application in app store, or a YouTube video URL.
+     * Output only. URL of the placement. This is a historical reporting field and
+     * does not indicate a targeting rule or guarantee that ads will serve on this
+     * URL in the future. Examples: webpage URL for websites (for example,
+     * `http://www.example.com/page`), app store link for mobile apps (for
+     * example, `https://play.google.com/store/apps/details?id=com.example.app`
+     * or `https://itunes.apple.com/us/app/id123456789`), or YouTube video URL
+     * for YouTube videos (for example, `youtube.com/video/wtLJPvx7-ys`).
      *
      * Generated from protobuf field <code>string target_url = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      * @return string
@@ -212,8 +255,13 @@ class DetailContentSuitabilityPlacementView extends \Google\Protobuf\Internal\Me
     }
 
     /**
-     * Output only. URL of the placement, for example, website, link to the mobile
-     * application in app store, or a YouTube video URL.
+     * Output only. URL of the placement. This is a historical reporting field and
+     * does not indicate a targeting rule or guarantee that ads will serve on this
+     * URL in the future. Examples: webpage URL for websites (for example,
+     * `http://www.example.com/page`), app store link for mobile apps (for
+     * example, `https://play.google.com/store/apps/details?id=com.example.app`
+     * or `https://itunes.apple.com/us/app/id123456789`), or YouTube video URL
+     * for YouTube videos (for example, `youtube.com/video/wtLJPvx7-ys`).
      *
      * Generated from protobuf field <code>string target_url = 5 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
      * @param string $var

@@ -22,7 +22,8 @@ class ConversionRateSuggestion extends \Google\Protobuf\Internal\Message
      */
     protected $conversion_rate_model = 0;
     /**
-     * The code associated with the plannable product (for example: DEMAND_GEN).
+     * The code associated with the plannable product (for example:
+     * DEMAND_GEN_MAX_CONVERSIONS).
      * To list all plannable product codes, use
      * [ReachPlanService.ListPlannableProducts][google.ads.googleads.v26.services.ReachPlanService.ListPlannableProducts].
      *
@@ -53,7 +54,8 @@ class ConversionRateSuggestion extends \Google\Protobuf\Internal\Message
      *     @type int $conversion_rate_model
      *           Model type used to calculate the suggested conversion rate.
      *     @type string $plannable_product_code
-     *           The code associated with the plannable product (for example: DEMAND_GEN).
+     *           The code associated with the plannable product (for example:
+     *           DEMAND_GEN_MAX_CONVERSIONS).
      *           To list all plannable product codes, use
      *           [ReachPlanService.ListPlannableProducts][google.ads.googleads.v26.services.ReachPlanService.ListPlannableProducts].
      *     @type \Google\Ads\GoogleAds\V26\Services\SurfaceTargeting $surface_targeting
@@ -96,7 +98,8 @@ class ConversionRateSuggestion extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The code associated with the plannable product (for example: DEMAND_GEN).
+     * The code associated with the plannable product (for example:
+     * DEMAND_GEN_MAX_CONVERSIONS).
      * To list all plannable product codes, use
      * [ReachPlanService.ListPlannableProducts][google.ads.googleads.v26.services.ReachPlanService.ListPlannableProducts].
      *
@@ -109,7 +112,8 @@ class ConversionRateSuggestion extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The code associated with the plannable product (for example: DEMAND_GEN).
+     * The code associated with the plannable product (for example:
+     * DEMAND_GEN_MAX_CONVERSIONS).
      * To list all plannable product codes, use
      * [ReachPlanService.ListPlannableProducts][google.ads.googleads.v26.services.ReachPlanService.ListPlannableProducts].
      *
