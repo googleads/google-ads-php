@@ -27,9 +27,9 @@ use Google\Ads\GoogleAds\Lib\OAuth2TokenBuilder;
 use Google\Ads\GoogleAds\Lib\V26\GoogleAdsClient;
 use Google\Ads\GoogleAds\Lib\V26\GoogleAdsClientBuilder;
 use Google\Ads\GoogleAds\Lib\V26\GoogleAdsException;
+use Google\Ads\GoogleAds\V26\Enums\DateSelectionTypeEnum\DateSelectionType;
 use Google\Ads\GoogleAds\V26\Enums\DayOfWeekEnum\DayOfWeek;
 use Google\Ads\GoogleAds\V26\Enums\DeviceEnum\Device;
-use Google\Ads\GoogleAds\V26\Enums\HotelDateSelectionTypeEnum\HotelDateSelectionType;
 use Google\Ads\GoogleAds\V26\Errors\GoogleAdsError;
 use Google\Ads\GoogleAds\V26\Services\GoogleAdsRow;
 use Google\Ads\GoogleAds\V26\Services\SearchGoogleAdsRequest;
@@ -118,14 +118,14 @@ class GetAdGroupBidModifiers
           'SELECT ad_group.id, ad_group_bid_modifier.criterion_id, campaign.id, '
               . 'ad_group_bid_modifier.bid_modifier, '
               . 'ad_group_bid_modifier.device.type, '
-              . 'ad_group_bid_modifier.hotel_date_selection_type.type, '
-              . 'ad_group_bid_modifier.hotel_advance_booking_window.min_days, '
-              . 'ad_group_bid_modifier.hotel_advance_booking_window.max_days, '
-              . 'ad_group_bid_modifier.hotel_length_of_stay.min_nights, '
-              . 'ad_group_bid_modifier.hotel_length_of_stay.max_nights, '
-              . 'ad_group_bid_modifier.hotel_check_in_day.day_of_week, '
-              . 'ad_group_bid_modifier.hotel_check_in_date_range.start_date, '
-              . 'ad_group_bid_modifier.hotel_check_in_date_range.end_date '
+              . 'ad_group_bid_modifier.user_set_dates.type, '
+              . 'ad_group_bid_modifier.advance_booking_window.min_days, '
+              . 'ad_group_bid_modifier.advance_booking_window.max_days, '
+              . 'ad_group_bid_modifier.length_of_booking.min_days, '
+              . 'ad_group_bid_modifier.length_of_booking.max_days, '
+              . 'ad_group_bid_modifier.start_day_of_week.day_of_week, '
+              . 'ad_group_bid_modifier.start_date_range.start_date, '
+              . 'ad_group_bid_modifier.start_date_range.end_date '
           . 'FROM ad_group_bid_modifier';
         if ($adGroupId !== null) {
             $query .= " WHERE ad_group.id = $adGroupId";
@@ -176,33 +176,33 @@ class GetAdGroupBidModifiers
                     $criterionDetails .= 'Type: ' .
                     Device::name($adGroupBidModifier->getDevice()->getType());
                     break;
-                case 'hotel_advance_booking_window':
+                case 'advance_booking_window':
                     $criterionDetails .= 'Min Days: ' .
-                    $adGroupBidModifier->getHotelAdvanceBookingWindow()->getMinDays() . ', ';
+                    $adGroupBidModifier->getAdvanceBookingWindow()->getMinDays() . ', ';
                     $criterionDetails .= 'Max Days: ' .
-                    $adGroupBidModifier->getHotelAdvanceBookingWindow()->getMaxDays();
+                    $adGroupBidModifier->getAdvanceBookingWindow()->getMaxDays();
                     break;
-                case 'hotel_check_in_day':
+                case 'start_day_of_week':
                     $criterionDetails .= 'Day of the week: ' .
-                    DayOfWeek::name($adGroupBidModifier->getHotelCheckInDay()->getDayOfWeek());
+                    DayOfWeek::name($adGroupBidModifier->getStartDayOfWeek()->getDayOfWeek());
                     break;
-                case 'hotel_date_selection_type':
+                case 'user_set_dates':
                     $criterionDetails .= 'Date selection type: ' .
-                    HotelDateSelectionType::name(
-                        $adGroupBidModifier->getHotelDateSelectionType()->getType()
+                    DateSelectionType::name(
+                        $adGroupBidModifier->getUserSetDates()->getType()
                     );
                     break;
-                case 'hotel_length_of_stay':
-                    $criterionDetails .= 'Min Nights: ' .
-                    $adGroupBidModifier->getHotelLengthOfStay()->getMinNights() . ', ';
-                    $criterionDetails .= 'Max Nights: ' .
-                    $adGroupBidModifier->getHotelLengthOfStay()->getMaxNights();
+                case 'length_of_booking':
+                    $criterionDetails .= 'Min Days: ' .
+                    $adGroupBidModifier->getLengthOfBooking()->getMinDays() . ', ';
+                    $criterionDetails .= 'Max Days: ' .
+                    $adGroupBidModifier->getLengthOfBooking()->getMaxDays();
                     break;
-                case 'hotel_check_in_date_range':
+                case 'start_date_range':
                     $criterionDetails .= 'Start Date: ' .
-                    $adGroupBidModifier->getHotelCheckInDateRange()->getStartDate() . ', ';
+                    $adGroupBidModifier->getStartDateRange()->getStartDate() . ', ';
                     $criterionDetails .= 'End Date: ' .
-                    $adGroupBidModifier->getHotelCheckInDateRange()->getEndDate();
+                    $adGroupBidModifier->getStartDateRange()->getEndDate();
                     break;
             }
             print $criterionDetails . PHP_EOL;

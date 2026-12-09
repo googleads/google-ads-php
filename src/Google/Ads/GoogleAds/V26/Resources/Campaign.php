@@ -110,7 +110,7 @@ class Campaign extends \Google\Protobuf\Internal\Message
     protected $tracking_url_template = null;
     /**
      * The list of mappings used to substitute custom parameter tags in a
-     * `tracking_url_template`, `final_urls`, or `mobile_final_urls`.
+     * `tracking_url_template`, `final_urls`, or `final_mobile_urls`.
      *
      * Generated from protobuf field <code>repeated .google.ads.googleads.v26.common.CustomParameter url_custom_parameters = 12;</code>
      */
@@ -557,7 +557,7 @@ class Campaign extends \Google\Protobuf\Internal\Message
      *           The URL template for constructing a tracking URL.
      *     @type \Google\Ads\GoogleAds\V26\Common\CustomParameter[] $url_custom_parameters
      *           The list of mappings used to substitute custom parameter tags in a
-     *           `tracking_url_template`, `final_urls`, or `mobile_final_urls`.
+     *           `tracking_url_template`, `final_urls`, or `final_mobile_urls`.
      *     @type \Google\Ads\GoogleAds\V26\Resources\Campaign\LocalServicesCampaignSettings $local_services_campaign_settings
      *           The Local Services Campaign related settings.
      *     @type \Google\Ads\GoogleAds\V26\Resources\Campaign\TravelCampaignSettings $travel_campaign_settings
@@ -1185,7 +1185,7 @@ class Campaign extends \Google\Protobuf\Internal\Message
 
     /**
      * The list of mappings used to substitute custom parameter tags in a
-     * `tracking_url_template`, `final_urls`, or `mobile_final_urls`.
+     * `tracking_url_template`, `final_urls`, or `final_mobile_urls`.
      *
      * Generated from protobuf field <code>repeated .google.ads.googleads.v26.common.CustomParameter url_custom_parameters = 12;</code>
      * @return RepeatedField<\Google\Ads\GoogleAds\V26\Common\CustomParameter>
@@ -1197,7 +1197,7 @@ class Campaign extends \Google\Protobuf\Internal\Message
 
     /**
      * The list of mappings used to substitute custom parameter tags in a
-     * `tracking_url_template`, `final_urls`, or `mobile_final_urls`.
+     * `tracking_url_template`, `final_urls`, or `final_mobile_urls`.
      *
      * Generated from protobuf field <code>repeated .google.ads.googleads.v26.common.CustomParameter url_custom_parameters = 12;</code>
      * @param \Google\Ads\GoogleAds\V26\Common\CustomParameter[] $var

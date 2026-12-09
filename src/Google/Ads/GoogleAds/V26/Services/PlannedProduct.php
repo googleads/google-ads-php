@@ -17,7 +17,8 @@ class PlannedProduct extends \Google\Protobuf\Internal\Message
 {
     /**
      * Required. Selected product for planning.
-     * The code associated with the ad product (for example: Trueview, Bumper).
+     * The code associated with the ad product (for example:
+     * VIDEO_REACH_CAMPAIGN, VIDEO_VIEW_CAMPAIGN).
      * To list the available plannable product codes use
      * [ReachPlanService.ListPlannableProducts][google.ads.googleads.v26.services.ReachPlanService.ListPlannableProducts].
      *
@@ -36,8 +37,9 @@ class PlannedProduct extends \Google\Protobuf\Internal\Message
      * Conversion rate as a decimal between 0 and 1, exclusive.
      * For example: if 2% of ad interactions are expected to lead to conversions,
      * conversion_rate should be 0.02.
-     * This field is required for DEMAND_GEN plannable products. It is not
-     * supported for other plannable products.
+     * This field is required for the DEMAND_GEN_MAX_CONVERSIONS plannable
+     * product and optional for the DEMAND_GEN_MAX_CLICKS plannable product. It
+     * is not supported for other plannable products.
      *
      * Generated from protobuf field <code>optional double conversion_rate = 6;</code>
      */
@@ -59,7 +61,8 @@ class PlannedProduct extends \Google\Protobuf\Internal\Message
      *
      *     @type string $plannable_product_code
      *           Required. Selected product for planning.
-     *           The code associated with the ad product (for example: Trueview, Bumper).
+     *           The code associated with the ad product (for example:
+     *           VIDEO_REACH_CAMPAIGN, VIDEO_VIEW_CAMPAIGN).
      *           To list the available plannable product codes use
      *           [ReachPlanService.ListPlannableProducts][google.ads.googleads.v26.services.ReachPlanService.ListPlannableProducts].
      *     @type int|string $budget_micros
@@ -70,8 +73,9 @@ class PlannedProduct extends \Google\Protobuf\Internal\Message
      *           Conversion rate as a decimal between 0 and 1, exclusive.
      *           For example: if 2% of ad interactions are expected to lead to conversions,
      *           conversion_rate should be 0.02.
-     *           This field is required for DEMAND_GEN plannable products. It is not
-     *           supported for other plannable products.
+     *           This field is required for the DEMAND_GEN_MAX_CONVERSIONS plannable
+     *           product and optional for the DEMAND_GEN_MAX_CLICKS plannable product. It
+     *           is not supported for other plannable products.
      *     @type \Google\Ads\GoogleAds\V26\Services\AdvancedProductTargeting $advanced_product_targeting
      *           Targeting settings for the selected product.
      *           To list the available targeting for each product use
@@ -85,7 +89,8 @@ class PlannedProduct extends \Google\Protobuf\Internal\Message
 
     /**
      * Required. Selected product for planning.
-     * The code associated with the ad product (for example: Trueview, Bumper).
+     * The code associated with the ad product (for example:
+     * VIDEO_REACH_CAMPAIGN, VIDEO_VIEW_CAMPAIGN).
      * To list the available plannable product codes use
      * [ReachPlanService.ListPlannableProducts][google.ads.googleads.v26.services.ReachPlanService.ListPlannableProducts].
      *
@@ -109,7 +114,8 @@ class PlannedProduct extends \Google\Protobuf\Internal\Message
 
     /**
      * Required. Selected product for planning.
-     * The code associated with the ad product (for example: Trueview, Bumper).
+     * The code associated with the ad product (for example:
+     * VIDEO_REACH_CAMPAIGN, VIDEO_VIEW_CAMPAIGN).
      * To list the available plannable product codes use
      * [ReachPlanService.ListPlannableProducts][google.ads.googleads.v26.services.ReachPlanService.ListPlannableProducts].
      *
@@ -169,8 +175,9 @@ class PlannedProduct extends \Google\Protobuf\Internal\Message
      * Conversion rate as a decimal between 0 and 1, exclusive.
      * For example: if 2% of ad interactions are expected to lead to conversions,
      * conversion_rate should be 0.02.
-     * This field is required for DEMAND_GEN plannable products. It is not
-     * supported for other plannable products.
+     * This field is required for the DEMAND_GEN_MAX_CONVERSIONS plannable
+     * product and optional for the DEMAND_GEN_MAX_CLICKS plannable product. It
+     * is not supported for other plannable products.
      *
      * Generated from protobuf field <code>optional double conversion_rate = 6;</code>
      * @return float
@@ -194,8 +201,9 @@ class PlannedProduct extends \Google\Protobuf\Internal\Message
      * Conversion rate as a decimal between 0 and 1, exclusive.
      * For example: if 2% of ad interactions are expected to lead to conversions,
      * conversion_rate should be 0.02.
-     * This field is required for DEMAND_GEN plannable products. It is not
-     * supported for other plannable products.
+     * This field is required for the DEMAND_GEN_MAX_CONVERSIONS plannable
+     * product and optional for the DEMAND_GEN_MAX_CLICKS plannable product. It
+     * is not supported for other plannable products.
      *
      * Generated from protobuf field <code>optional double conversion_rate = 6;</code>
      * @param float $var

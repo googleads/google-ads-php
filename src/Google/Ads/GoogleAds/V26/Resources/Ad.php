@@ -64,7 +64,7 @@ class Ad extends \Google\Protobuf\Internal\Message
     protected $final_url_suffix = null;
     /**
      * The list of mappings that can be used to substitute custom parameter tags
-     * in a `tracking_url_template`, `final_urls`, or `mobile_final_urls`.
+     * in a `tracking_url_template`, `final_urls`, or `final_mobile_urls`.
      * For mutates, use url custom parameter operations.
      *
      * Generated from protobuf field <code>repeated .google.ads.googleads.v26.common.CustomParameter url_custom_parameters = 10;</code>
@@ -166,7 +166,7 @@ class Ad extends \Google\Protobuf\Internal\Message
      *           The suffix to use when constructing a final URL.
      *     @type \Google\Ads\GoogleAds\V26\Common\CustomParameter[] $url_custom_parameters
      *           The list of mappings that can be used to substitute custom parameter tags
-     *           in a `tracking_url_template`, `final_urls`, or `mobile_final_urls`.
+     *           in a `tracking_url_template`, `final_urls`, or `final_mobile_urls`.
      *           For mutates, use url custom parameter operations.
      *     @type string $display_url
      *           The URL that appears in the ad description for some ad formats.
@@ -489,7 +489,7 @@ class Ad extends \Google\Protobuf\Internal\Message
 
     /**
      * The list of mappings that can be used to substitute custom parameter tags
-     * in a `tracking_url_template`, `final_urls`, or `mobile_final_urls`.
+     * in a `tracking_url_template`, `final_urls`, or `final_mobile_urls`.
      * For mutates, use url custom parameter operations.
      *
      * Generated from protobuf field <code>repeated .google.ads.googleads.v26.common.CustomParameter url_custom_parameters = 10;</code>
@@ -502,7 +502,7 @@ class Ad extends \Google\Protobuf\Internal\Message
 
     /**
      * The list of mappings that can be used to substitute custom parameter tags
-     * in a `tracking_url_template`, `final_urls`, or `mobile_final_urls`.
+     * in a `tracking_url_template`, `final_urls`, or `final_mobile_urls`.
      * For mutates, use url custom parameter operations.
      *
      * Generated from protobuf field <code>repeated .google.ads.googleads.v26.common.CustomParameter url_custom_parameters = 10;</code>

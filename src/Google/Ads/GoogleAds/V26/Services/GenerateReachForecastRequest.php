@@ -63,7 +63,7 @@ class GenerateReachForecastRequest extends \Google\Protobuf\Internal\Message
      * If not specified, Forecast.effective_frequency_breakdowns will not be
      * provided.
      * The effective frequency value provided here will also be used as the
-     * minimum effective frequency for the reported reach metrics.
+     * minimum effective frequency for the reported reach metrics in Forecast.
      * This field cannot be combined with the min_effective_frequency field.
      *
      * Generated from protobuf field <code>optional .google.ads.googleads.v26.services.EffectiveFrequencyLimit effective_frequency_limit = 12;</code>
@@ -155,7 +155,7 @@ class GenerateReachForecastRequest extends \Google\Protobuf\Internal\Message
      *           If not specified, Forecast.effective_frequency_breakdowns will not be
      *           provided.
      *           The effective frequency value provided here will also be used as the
-     *           minimum effective frequency for the reported reach metrics.
+     *           minimum effective frequency for the reported reach metrics in Forecast.
      *           This field cannot be combined with the min_effective_frequency field.
      *     @type \Google\Ads\GoogleAds\V26\Services\Targeting $targeting
      *           The targeting to be applied to all products selected in the product mix.
@@ -375,7 +375,7 @@ class GenerateReachForecastRequest extends \Google\Protobuf\Internal\Message
      * If not specified, Forecast.effective_frequency_breakdowns will not be
      * provided.
      * The effective frequency value provided here will also be used as the
-     * minimum effective frequency for the reported reach metrics.
+     * minimum effective frequency for the reported reach metrics in Forecast.
      * This field cannot be combined with the min_effective_frequency field.
      *
      * Generated from protobuf field <code>optional .google.ads.googleads.v26.services.EffectiveFrequencyLimit effective_frequency_limit = 12;</code>
@@ -403,7 +403,7 @@ class GenerateReachForecastRequest extends \Google\Protobuf\Internal\Message
      * If not specified, Forecast.effective_frequency_breakdowns will not be
      * provided.
      * The effective frequency value provided here will also be used as the
-     * minimum effective frequency for the reported reach metrics.
+     * minimum effective frequency for the reported reach metrics in Forecast.
      * This field cannot be combined with the min_effective_frequency field.
      *
      * Generated from protobuf field <code>optional .google.ads.googleads.v26.services.EffectiveFrequencyLimit effective_frequency_limit = 12;</code>
