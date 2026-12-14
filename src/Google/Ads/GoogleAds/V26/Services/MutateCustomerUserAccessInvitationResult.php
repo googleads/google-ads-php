@@ -16,14 +16,17 @@ use Google\Protobuf\RepeatedField;
 class MutateCustomerUserAccessInvitationResult extends \Google\Protobuf\Internal\Message
 {
     /**
-     * Returned for successful operations.
+     * Returned for successful operations that do not require multi-party
+     * authorization. Not populated when a multi-party authorization review is
+     * required.
      *
      * Generated from protobuf field <code>string resource_name = 1 [(.google.api.resource_reference) = {</code>
      */
     protected $resource_name = '';
     /**
      * The resource name of the multi-party authorization review associated with
-     * this mutate.
+     * this mutate. Populated only when the operation requires multi-party
+     * authorization.
      *
      * Generated from protobuf field <code>string multi_party_auth_review = 2 [(.google.api.resource_reference) = {</code>
      */
@@ -36,10 +39,13 @@ class MutateCustomerUserAccessInvitationResult extends \Google\Protobuf\Internal
      *     Optional. Data for populating the Message object.
      *
      *     @type string $resource_name
-     *           Returned for successful operations.
+     *           Returned for successful operations that do not require multi-party
+     *           authorization. Not populated when a multi-party authorization review is
+     *           required.
      *     @type string $multi_party_auth_review
      *           The resource name of the multi-party authorization review associated with
-     *           this mutate.
+     *           this mutate. Populated only when the operation requires multi-party
+     *           authorization.
      * }
      */
     public function __construct($data = NULL) {
@@ -48,7 +54,9 @@ class MutateCustomerUserAccessInvitationResult extends \Google\Protobuf\Internal
     }
 
     /**
-     * Returned for successful operations.
+     * Returned for successful operations that do not require multi-party
+     * authorization. Not populated when a multi-party authorization review is
+     * required.
      *
      * Generated from protobuf field <code>string resource_name = 1 [(.google.api.resource_reference) = {</code>
      * @return string
@@ -59,7 +67,9 @@ class MutateCustomerUserAccessInvitationResult extends \Google\Protobuf\Internal
     }
 
     /**
-     * Returned for successful operations.
+     * Returned for successful operations that do not require multi-party
+     * authorization. Not populated when a multi-party authorization review is
+     * required.
      *
      * Generated from protobuf field <code>string resource_name = 1 [(.google.api.resource_reference) = {</code>
      * @param string $var
@@ -75,7 +85,8 @@ class MutateCustomerUserAccessInvitationResult extends \Google\Protobuf\Internal
 
     /**
      * The resource name of the multi-party authorization review associated with
-     * this mutate.
+     * this mutate. Populated only when the operation requires multi-party
+     * authorization.
      *
      * Generated from protobuf field <code>string multi_party_auth_review = 2 [(.google.api.resource_reference) = {</code>
      * @return string
@@ -87,7 +98,8 @@ class MutateCustomerUserAccessInvitationResult extends \Google\Protobuf\Internal
 
     /**
      * The resource name of the multi-party authorization review associated with
-     * this mutate.
+     * this mutate. Populated only when the operation requires multi-party
+     * authorization.
      *
      * Generated from protobuf field <code>string multi_party_auth_review = 2 [(.google.api.resource_reference) = {</code>
      * @param string $var

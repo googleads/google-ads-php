@@ -19,9 +19,9 @@ class MaximizeConversions extends \Google\Protobuf\Internal\Message
     /**
      * Maximum bid limit that can be set by the bid strategy.
      * The limit applies to all keywords managed by the strategy.
-     * Mutable for portfolio bidding strategies only. Note that for Google Ads
-     * Search campaigns, bid limits are not supported and are disregarded by the
-     * bidding system.
+     * Mutable for portfolio bidding strategies only.
+     * For Google Ads Search campaigns, the bidding system ignores this field
+     * unless `target_cpa_micros` is set.
      *
      * Generated from protobuf field <code>int64 cpc_bid_ceiling_micros = 2;</code>
      */
@@ -29,9 +29,9 @@ class MaximizeConversions extends \Google\Protobuf\Internal\Message
     /**
      * Minimum bid limit that can be set by the bid strategy.
      * The limit applies to all keywords managed by the strategy.
-     * Mutable for portfolio bidding strategies only. Note that for Google Ads
-     * Search campaigns, bid limits are not supported and are disregarded by the
-     * bidding system.
+     * Mutable for portfolio bidding strategies only.
+     * For Google Ads Search campaigns, the bidding system ignores this field
+     * unless `target_cpa_micros` is set.
      *
      * Generated from protobuf field <code>int64 cpc_bid_floor_micros = 3;</code>
      */
@@ -57,15 +57,15 @@ class MaximizeConversions extends \Google\Protobuf\Internal\Message
      *     @type int|string $cpc_bid_ceiling_micros
      *           Maximum bid limit that can be set by the bid strategy.
      *           The limit applies to all keywords managed by the strategy.
-     *           Mutable for portfolio bidding strategies only. Note that for Google Ads
-     *           Search campaigns, bid limits are not supported and are disregarded by the
-     *           bidding system.
+     *           Mutable for portfolio bidding strategies only.
+     *           For Google Ads Search campaigns, the bidding system ignores this field
+     *           unless `target_cpa_micros` is set.
      *     @type int|string $cpc_bid_floor_micros
      *           Minimum bid limit that can be set by the bid strategy.
      *           The limit applies to all keywords managed by the strategy.
-     *           Mutable for portfolio bidding strategies only. Note that for Google Ads
-     *           Search campaigns, bid limits are not supported and are disregarded by the
-     *           bidding system.
+     *           Mutable for portfolio bidding strategies only.
+     *           For Google Ads Search campaigns, the bidding system ignores this field
+     *           unless `target_cpa_micros` is set.
      *     @type int|string $target_cpa_micros
      *           The target cost-per-action (CPA) option. This is the average amount that
      *           you would like to spend per conversion action specified in micro units of
@@ -83,9 +83,9 @@ class MaximizeConversions extends \Google\Protobuf\Internal\Message
     /**
      * Maximum bid limit that can be set by the bid strategy.
      * The limit applies to all keywords managed by the strategy.
-     * Mutable for portfolio bidding strategies only. Note that for Google Ads
-     * Search campaigns, bid limits are not supported and are disregarded by the
-     * bidding system.
+     * Mutable for portfolio bidding strategies only.
+     * For Google Ads Search campaigns, the bidding system ignores this field
+     * unless `target_cpa_micros` is set.
      *
      * Generated from protobuf field <code>int64 cpc_bid_ceiling_micros = 2;</code>
      * @return int|string
@@ -98,9 +98,9 @@ class MaximizeConversions extends \Google\Protobuf\Internal\Message
     /**
      * Maximum bid limit that can be set by the bid strategy.
      * The limit applies to all keywords managed by the strategy.
-     * Mutable for portfolio bidding strategies only. Note that for Google Ads
-     * Search campaigns, bid limits are not supported and are disregarded by the
-     * bidding system.
+     * Mutable for portfolio bidding strategies only.
+     * For Google Ads Search campaigns, the bidding system ignores this field
+     * unless `target_cpa_micros` is set.
      *
      * Generated from protobuf field <code>int64 cpc_bid_ceiling_micros = 2;</code>
      * @param int|string $var
@@ -117,9 +117,9 @@ class MaximizeConversions extends \Google\Protobuf\Internal\Message
     /**
      * Minimum bid limit that can be set by the bid strategy.
      * The limit applies to all keywords managed by the strategy.
-     * Mutable for portfolio bidding strategies only. Note that for Google Ads
-     * Search campaigns, bid limits are not supported and are disregarded by the
-     * bidding system.
+     * Mutable for portfolio bidding strategies only.
+     * For Google Ads Search campaigns, the bidding system ignores this field
+     * unless `target_cpa_micros` is set.
      *
      * Generated from protobuf field <code>int64 cpc_bid_floor_micros = 3;</code>
      * @return int|string
@@ -132,9 +132,9 @@ class MaximizeConversions extends \Google\Protobuf\Internal\Message
     /**
      * Minimum bid limit that can be set by the bid strategy.
      * The limit applies to all keywords managed by the strategy.
-     * Mutable for portfolio bidding strategies only. Note that for Google Ads
-     * Search campaigns, bid limits are not supported and are disregarded by the
-     * bidding system.
+     * Mutable for portfolio bidding strategies only.
+     * For Google Ads Search campaigns, the bidding system ignores this field
+     * unless `target_cpa_micros` is set.
      *
      * Generated from protobuf field <code>int64 cpc_bid_floor_micros = 3;</code>
      * @param int|string $var
