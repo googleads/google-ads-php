@@ -22,8 +22,7 @@ class PmaxCampaignSettings extends \Google\Protobuf\Internal\Message
      */
     protected $brand_targeting_overrides = null;
     /**
-     * The Local Services Campaign related settings. Only updates are available
-     * for existing Local Services Pmax campaigns.
+     * The Local Services Campaign related settings.
      *
      * Generated from protobuf field <code>.google.ads.googleads.v26.resources.Campaign.LocalServicesPmaxCampaignSettings local_services_pmax_campaign_settings = 2;</code>
      */
@@ -45,8 +44,7 @@ class PmaxCampaignSettings extends \Google\Protobuf\Internal\Message
      *     @type \Google\Ads\GoogleAds\V26\Resources\Campaign\PmaxCampaignSettings\BrandTargetingOverrides $brand_targeting_overrides
      *           Overrides of brand targeting for various ad types.
      *     @type \Google\Ads\GoogleAds\V26\Resources\Campaign\LocalServicesPmaxCampaignSettings $local_services_pmax_campaign_settings
-     *           The Local Services Campaign related settings. Only updates are available
-     *           for existing Local Services Pmax campaigns.
+     *           The Local Services Campaign related settings.
      *     @type bool $local_services_enabled
      *           Immutable. Indicates whether the Performance Max campaign is a Local
      *           Services campaign.
@@ -94,8 +92,7 @@ class PmaxCampaignSettings extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The Local Services Campaign related settings. Only updates are available
-     * for existing Local Services Pmax campaigns.
+     * The Local Services Campaign related settings.
      *
      * Generated from protobuf field <code>.google.ads.googleads.v26.resources.Campaign.LocalServicesPmaxCampaignSettings local_services_pmax_campaign_settings = 2;</code>
      * @return \Google\Ads\GoogleAds\V26\Resources\Campaign\LocalServicesPmaxCampaignSettings|null
@@ -116,8 +113,7 @@ class PmaxCampaignSettings extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The Local Services Campaign related settings. Only updates are available
-     * for existing Local Services Pmax campaigns.
+     * The Local Services Campaign related settings.
      *
      * Generated from protobuf field <code>.google.ads.googleads.v26.resources.Campaign.LocalServicesPmaxCampaignSettings local_services_pmax_campaign_settings = 2;</code>
      * @param \Google\Ads\GoogleAds\V26\Resources\Campaign\LocalServicesPmaxCampaignSettings $var

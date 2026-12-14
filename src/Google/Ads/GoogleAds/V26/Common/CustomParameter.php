@@ -10,7 +10,7 @@ use Google\Protobuf\RepeatedField;
 
 /**
  * A mapping that can be used by custom parameter tags in a
- * `tracking_url_template`, `final_urls`, or `mobile_final_urls`.
+ * `tracking_url_template`, `final_urls`, or `final_mobile_urls`.
  *
  * Generated from protobuf message <code>google.ads.googleads.v26.common.CustomParameter</code>
  */

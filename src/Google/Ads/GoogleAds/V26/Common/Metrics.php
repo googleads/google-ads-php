@@ -1584,8 +1584,8 @@ class Metrics extends \Google\Protobuf\Internal\Message
     /**
      * The number of unique users who saw your ad during the requested time
      * period. This metric cannot be aggregated, and can only be requested for
-     * date ranges of 92 days or less. This metric is available for following
-     * campaign types - Display, Video, Discovery and App.
+     * date ranges of 92 days or less. Data is only available for the last 3
+     * years.
      *
      * Generated from protobuf field <code>optional int64 unique_users = 319;</code>
      */
@@ -1593,8 +1593,8 @@ class Metrics extends \Google\Protobuf\Internal\Message
     /**
      * The average number of times a unique user saw your ad during the requested
      * time period. This metric cannot be aggregated, and can only be requested
-     * for date ranges of 92 days or less. This metric is available for following
-     * campaign types - Display, Video, Discovery and App.
+     * for date ranges of 92 days or less. Data is only available for the last 3
+     * years.
      *
      * Generated from protobuf field <code>optional double average_impression_frequency_per_user = 320;</code>
      */
@@ -1829,73 +1829,82 @@ class Metrics extends \Google\Protobuf\Internal\Message
      */
     protected $cost_converted_currency_per_platform_comparable_conversion = null;
     /**
-     * This metric counts the unique individuals who were shown your video ad two
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad two or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_two_plus = 393;</code>
      */
     protected $unique_users_two_plus = null;
     /**
-     * This metric counts the unique individuals who were shown your video ad
-     * three or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad three or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_three_plus = 394;</code>
      */
     protected $unique_users_three_plus = null;
     /**
-     * This metric counts the unique individuals who were shown your video ad four
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad four or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_four_plus = 395;</code>
      */
     protected $unique_users_four_plus = null;
     /**
-     * This metric counts the unique individuals who were shown your video ad five
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad five or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_five_plus = 396;</code>
      */
     protected $unique_users_five_plus = null;
     /**
-     * This metric counts the unique individuals who were shown your video ad six
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad six or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_six_plus = 556;</code>
      */
     protected $unique_users_six_plus = null;
     /**
-     * This metric counts the unique individuals who were shown your video ad
-     * seven or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad seven
+     * or more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_seven_plus = 557;</code>
      */
     protected $unique_users_seven_plus = null;
     /**
-     * This metric counts the unique individuals who were shown your video ad
-     * eight or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad eight or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_eight_plus = 558;</code>
      */
     protected $unique_users_eight_plus = null;
     /**
-     * This metric counts the unique individuals who were shown your video ad nine
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad nine or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_nine_plus = 559;</code>
      */
     protected $unique_users_nine_plus = null;
     /**
-     * This metric counts the unique individuals who were shown your video ad ten
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad ten or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_ten_plus = 397;</code>
      */
@@ -3263,6 +3272,44 @@ class Metrics extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>optional .google.ads.googleads.v26.common.ReachMetricInfo unique_users_ten_plus_info = 555;</code>
      */
     protected $unique_users_ten_plus_info = null;
+    /**
+     * The number of impressions of ads shown to users in Partner Match user
+     * lists. An impression is counted for every Partner Match user list that
+     * contains the user who was shown the ad, so summing this metric across user
+     * lists can count the same impression more than once. This metric is only
+     * available in the `partner_match_user_list_view` report.
+     *
+     * Generated from protobuf field <code>optional int64 partner_match_impressions = 567;</code>
+     */
+    protected $partner_match_impressions = null;
+    /**
+     * The media cost of ads shown to users in Partner Match user lists, in micros
+     * of the customer's currency. The cost is counted for every Partner Match
+     * user list that contains the user who was shown the ad, so summing this
+     * metric across user lists can count the same cost more than once. This
+     * metric is only available in the `partner_match_user_list_view` report.
+     *
+     * Generated from protobuf field <code>optional int64 partner_match_cost_micros = 568;</code>
+     */
+    protected $partner_match_cost_micros = null;
+    /**
+     * The statistical outcome of a Search Lift study query.
+     *
+     * Generated from protobuf field <code>.google.ads.googleads.v26.enums.LiftOutcomeEnum.LiftOutcome search_lift_outcome = 569;</code>
+     */
+    protected $search_lift_outcome = 0;
+    /**
+     * The statistical outcome of a Conversion Lift or A/B + Lift study query.
+     *
+     * Generated from protobuf field <code>.google.ads.googleads.v26.enums.LiftOutcomeEnum.LiftOutcome conversion_lift_outcome = 570;</code>
+     */
+    protected $conversion_lift_outcome = 0;
+    /**
+     * The statistical outcome of a Brand Lift study query.
+     *
+     * Generated from protobuf field <code>.google.ads.googleads.v26.enums.LiftOutcomeEnum.LiftOutcome brand_lift_outcome = 571;</code>
+     */
+    protected $brand_lift_outcome = 0;
 
     /**
      * Constructor.
@@ -4123,13 +4170,13 @@ class Metrics extends \Google\Protobuf\Internal\Message
      *     @type int|string $unique_users
      *           The number of unique users who saw your ad during the requested time
      *           period. This metric cannot be aggregated, and can only be requested for
-     *           date ranges of 92 days or less. This metric is available for following
-     *           campaign types - Display, Video, Discovery and App.
+     *           date ranges of 92 days or less. Data is only available for the last 3
+     *           years.
      *     @type float $average_impression_frequency_per_user
      *           The average number of times a unique user saw your ad during the requested
      *           time period. This metric cannot be aggregated, and can only be requested
-     *           for date ranges of 92 days or less. This metric is available for following
-     *           campaign types - Display, Video, Discovery and App.
+     *           for date ranges of 92 days or less. Data is only available for the last 3
+     *           years.
      *     @type int|string $linked_entities_count
      *           Number of linked resources in which the asset is used.
      *           This metric can only be selected with `ChannelAggregateAssetView` and
@@ -4256,41 +4303,50 @@ class Metrics extends \Google\Protobuf\Internal\Message
      *           The cost of the platform comparable conversion in the currency of the
      *           authorized customer.
      *     @type int|string $unique_users_two_plus
-     *           This metric counts the unique individuals who were shown your video ad two
-     *           or more times within the selected date range. This metric cannot be
-     *           aggregated, and can only be requested for date ranges of 31 days or less.
+     *           This metric counts the unique individuals who were shown your ad two or
+     *           more times within the selected date range. This metric cannot be
+     *           aggregated, and can only be requested for date ranges of 92 days or less.
+     *           Data is only available for the last 3 years.
      *     @type int|string $unique_users_three_plus
-     *           This metric counts the unique individuals who were shown your video ad
-     *           three or more times within the selected date range. This metric cannot be
-     *           aggregated, and can only be requested for date ranges of 31 days or less.
+     *           This metric counts the unique individuals who were shown your ad three or
+     *           more times within the selected date range. This metric cannot be
+     *           aggregated, and can only be requested for date ranges of 92 days or less.
+     *           Data is only available for the last 3 years.
      *     @type int|string $unique_users_four_plus
-     *           This metric counts the unique individuals who were shown your video ad four
-     *           or more times within the selected date range. This metric cannot be
-     *           aggregated, and can only be requested for date ranges of 31 days or less.
+     *           This metric counts the unique individuals who were shown your ad four or
+     *           more times within the selected date range. This metric cannot be
+     *           aggregated, and can only be requested for date ranges of 92 days or less.
+     *           Data is only available for the last 3 years.
      *     @type int|string $unique_users_five_plus
-     *           This metric counts the unique individuals who were shown your video ad five
-     *           or more times within the selected date range. This metric cannot be
-     *           aggregated, and can only be requested for date ranges of 31 days or less.
+     *           This metric counts the unique individuals who were shown your ad five or
+     *           more times within the selected date range. This metric cannot be
+     *           aggregated, and can only be requested for date ranges of 92 days or less.
+     *           Data is only available for the last 3 years.
      *     @type int|string $unique_users_six_plus
-     *           This metric counts the unique individuals who were shown your video ad six
-     *           or more times within the selected date range. This metric cannot be
-     *           aggregated, and can only be requested for date ranges of 31 days or less.
+     *           This metric counts the unique individuals who were shown your ad six or
+     *           more times within the selected date range. This metric cannot be
+     *           aggregated, and can only be requested for date ranges of 92 days or less.
+     *           Data is only available for the last 3 years.
      *     @type int|string $unique_users_seven_plus
-     *           This metric counts the unique individuals who were shown your video ad
-     *           seven or more times within the selected date range. This metric cannot be
-     *           aggregated, and can only be requested for date ranges of 31 days or less.
+     *           This metric counts the unique individuals who were shown your ad seven
+     *           or more times within the selected date range. This metric cannot be
+     *           aggregated, and can only be requested for date ranges of 92 days or less.
+     *           Data is only available for the last 3 years.
      *     @type int|string $unique_users_eight_plus
-     *           This metric counts the unique individuals who were shown your video ad
-     *           eight or more times within the selected date range. This metric cannot be
-     *           aggregated, and can only be requested for date ranges of 31 days or less.
+     *           This metric counts the unique individuals who were shown your ad eight or
+     *           more times within the selected date range. This metric cannot be
+     *           aggregated, and can only be requested for date ranges of 92 days or less.
+     *           Data is only available for the last 3 years.
      *     @type int|string $unique_users_nine_plus
-     *           This metric counts the unique individuals who were shown your video ad nine
-     *           or more times within the selected date range. This metric cannot be
-     *           aggregated, and can only be requested for date ranges of 31 days or less.
+     *           This metric counts the unique individuals who were shown your ad nine or
+     *           more times within the selected date range. This metric cannot be
+     *           aggregated, and can only be requested for date ranges of 92 days or less.
+     *           Data is only available for the last 3 years.
      *     @type int|string $unique_users_ten_plus
-     *           This metric counts the unique individuals who were shown your video ad ten
-     *           or more times within the selected date range. This metric cannot be
-     *           aggregated, and can only be requested for date ranges of 31 days or less.
+     *           This metric counts the unique individuals who were shown your ad ten or
+     *           more times within the selected date range. This metric cannot be
+     *           aggregated, and can only be requested for date ranges of 92 days or less.
+     *           Data is only available for the last 3 years.
      *     @type float $value_adjustment
      *           The conversion value rule adjustment from biddable conversions in all
      *           conversion categories.
@@ -5026,6 +5082,24 @@ class Metrics extends \Google\Protobuf\Internal\Message
      *           Additional information (e.g. quality of reach data) about the metric
      *           representing the number of unique individuals who were shown your ad ten
      *           or more times within the selected date range.
+     *     @type int|string $partner_match_impressions
+     *           The number of impressions of ads shown to users in Partner Match user
+     *           lists. An impression is counted for every Partner Match user list that
+     *           contains the user who was shown the ad, so summing this metric across user
+     *           lists can count the same impression more than once. This metric is only
+     *           available in the `partner_match_user_list_view` report.
+     *     @type int|string $partner_match_cost_micros
+     *           The media cost of ads shown to users in Partner Match user lists, in micros
+     *           of the customer's currency. The cost is counted for every Partner Match
+     *           user list that contains the user who was shown the ad, so summing this
+     *           metric across user lists can count the same cost more than once. This
+     *           metric is only available in the `partner_match_user_list_view` report.
+     *     @type int $search_lift_outcome
+     *           The statistical outcome of a Search Lift study query.
+     *     @type int $conversion_lift_outcome
+     *           The statistical outcome of a Conversion Lift or A/B + Lift study query.
+     *     @type int $brand_lift_outcome
+     *           The statistical outcome of a Brand Lift study query.
      * }
      */
     public function __construct($data = NULL) {
@@ -12374,8 +12448,8 @@ class Metrics extends \Google\Protobuf\Internal\Message
     /**
      * The number of unique users who saw your ad during the requested time
      * period. This metric cannot be aggregated, and can only be requested for
-     * date ranges of 92 days or less. This metric is available for following
-     * campaign types - Display, Video, Discovery and App.
+     * date ranges of 92 days or less. Data is only available for the last 3
+     * years.
      *
      * Generated from protobuf field <code>optional int64 unique_users = 319;</code>
      * @return int|string
@@ -12398,8 +12472,8 @@ class Metrics extends \Google\Protobuf\Internal\Message
     /**
      * The number of unique users who saw your ad during the requested time
      * period. This metric cannot be aggregated, and can only be requested for
-     * date ranges of 92 days or less. This metric is available for following
-     * campaign types - Display, Video, Discovery and App.
+     * date ranges of 92 days or less. Data is only available for the last 3
+     * years.
      *
      * Generated from protobuf field <code>optional int64 unique_users = 319;</code>
      * @param int|string $var
@@ -12416,8 +12490,8 @@ class Metrics extends \Google\Protobuf\Internal\Message
     /**
      * The average number of times a unique user saw your ad during the requested
      * time period. This metric cannot be aggregated, and can only be requested
-     * for date ranges of 92 days or less. This metric is available for following
-     * campaign types - Display, Video, Discovery and App.
+     * for date ranges of 92 days or less. Data is only available for the last 3
+     * years.
      *
      * Generated from protobuf field <code>optional double average_impression_frequency_per_user = 320;</code>
      * @return float
@@ -12440,8 +12514,8 @@ class Metrics extends \Google\Protobuf\Internal\Message
     /**
      * The average number of times a unique user saw your ad during the requested
      * time period. This metric cannot be aggregated, and can only be requested
-     * for date ranges of 92 days or less. This metric is available for following
-     * campaign types - Display, Video, Discovery and App.
+     * for date ranges of 92 days or less. Data is only available for the last 3
+     * years.
      *
      * Generated from protobuf field <code>optional double average_impression_frequency_per_user = 320;</code>
      * @param float $var
@@ -13528,9 +13602,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad two
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad two or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_two_plus = 393;</code>
      * @return int|string
@@ -13551,9 +13626,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad two
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad two or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_two_plus = 393;</code>
      * @param int|string $var
@@ -13568,9 +13644,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad
-     * three or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad three or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_three_plus = 394;</code>
      * @return int|string
@@ -13591,9 +13668,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad
-     * three or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad three or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_three_plus = 394;</code>
      * @param int|string $var
@@ -13608,9 +13686,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad four
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad four or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_four_plus = 395;</code>
      * @return int|string
@@ -13631,9 +13710,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad four
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad four or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_four_plus = 395;</code>
      * @param int|string $var
@@ -13648,9 +13728,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad five
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad five or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_five_plus = 396;</code>
      * @return int|string
@@ -13671,9 +13752,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad five
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad five or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_five_plus = 396;</code>
      * @param int|string $var
@@ -13688,9 +13770,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad six
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad six or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_six_plus = 556;</code>
      * @return int|string
@@ -13711,9 +13794,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad six
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad six or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_six_plus = 556;</code>
      * @param int|string $var
@@ -13728,9 +13812,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad
-     * seven or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad seven
+     * or more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_seven_plus = 557;</code>
      * @return int|string
@@ -13751,9 +13836,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad
-     * seven or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad seven
+     * or more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_seven_plus = 557;</code>
      * @param int|string $var
@@ -13768,9 +13854,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad
-     * eight or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad eight or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_eight_plus = 558;</code>
      * @return int|string
@@ -13791,9 +13878,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad
-     * eight or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad eight or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_eight_plus = 558;</code>
      * @param int|string $var
@@ -13808,9 +13896,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad nine
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad nine or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_nine_plus = 559;</code>
      * @return int|string
@@ -13831,9 +13920,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad nine
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad nine or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_nine_plus = 559;</code>
      * @param int|string $var
@@ -13848,9 +13938,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad ten
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad ten or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_ten_plus = 397;</code>
      * @return int|string
@@ -13871,9 +13962,10 @@ class Metrics extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * This metric counts the unique individuals who were shown your video ad ten
-     * or more times within the selected date range. This metric cannot be
-     * aggregated, and can only be requested for date ranges of 31 days or less.
+     * This metric counts the unique individuals who were shown your ad ten or
+     * more times within the selected date range. This metric cannot be
+     * aggregated, and can only be requested for date ranges of 92 days or less.
+     * Data is only available for the last 3 years.
      *
      * Generated from protobuf field <code>optional int64 unique_users_ten_plus = 397;</code>
      * @param int|string $var
@@ -20377,6 +20469,172 @@ class Metrics extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkMessage($var, \Google\Ads\GoogleAds\V26\Common\ReachMetricInfo::class);
         $this->unique_users_ten_plus_info = $var;
+
+        return $this;
+    }
+
+    /**
+     * The number of impressions of ads shown to users in Partner Match user
+     * lists. An impression is counted for every Partner Match user list that
+     * contains the user who was shown the ad, so summing this metric across user
+     * lists can count the same impression more than once. This metric is only
+     * available in the `partner_match_user_list_view` report.
+     *
+     * Generated from protobuf field <code>optional int64 partner_match_impressions = 567;</code>
+     * @return int|string
+     */
+    public function getPartnerMatchImpressions()
+    {
+        return isset($this->partner_match_impressions) ? $this->partner_match_impressions : 0;
+    }
+
+    public function hasPartnerMatchImpressions()
+    {
+        return isset($this->partner_match_impressions);
+    }
+
+    public function clearPartnerMatchImpressions()
+    {
+        unset($this->partner_match_impressions);
+    }
+
+    /**
+     * The number of impressions of ads shown to users in Partner Match user
+     * lists. An impression is counted for every Partner Match user list that
+     * contains the user who was shown the ad, so summing this metric across user
+     * lists can count the same impression more than once. This metric is only
+     * available in the `partner_match_user_list_view` report.
+     *
+     * Generated from protobuf field <code>optional int64 partner_match_impressions = 567;</code>
+     * @param int|string $var
+     * @return $this
+     */
+    public function setPartnerMatchImpressions($var)
+    {
+        GPBUtil::checkInt64($var);
+        $this->partner_match_impressions = $var;
+
+        return $this;
+    }
+
+    /**
+     * The media cost of ads shown to users in Partner Match user lists, in micros
+     * of the customer's currency. The cost is counted for every Partner Match
+     * user list that contains the user who was shown the ad, so summing this
+     * metric across user lists can count the same cost more than once. This
+     * metric is only available in the `partner_match_user_list_view` report.
+     *
+     * Generated from protobuf field <code>optional int64 partner_match_cost_micros = 568;</code>
+     * @return int|string
+     */
+    public function getPartnerMatchCostMicros()
+    {
+        return isset($this->partner_match_cost_micros) ? $this->partner_match_cost_micros : 0;
+    }
+
+    public function hasPartnerMatchCostMicros()
+    {
+        return isset($this->partner_match_cost_micros);
+    }
+
+    public function clearPartnerMatchCostMicros()
+    {
+        unset($this->partner_match_cost_micros);
+    }
+
+    /**
+     * The media cost of ads shown to users in Partner Match user lists, in micros
+     * of the customer's currency. The cost is counted for every Partner Match
+     * user list that contains the user who was shown the ad, so summing this
+     * metric across user lists can count the same cost more than once. This
+     * metric is only available in the `partner_match_user_list_view` report.
+     *
+     * Generated from protobuf field <code>optional int64 partner_match_cost_micros = 568;</code>
+     * @param int|string $var
+     * @return $this
+     */
+    public function setPartnerMatchCostMicros($var)
+    {
+        GPBUtil::checkInt64($var);
+        $this->partner_match_cost_micros = $var;
+
+        return $this;
+    }
+
+    /**
+     * The statistical outcome of a Search Lift study query.
+     *
+     * Generated from protobuf field <code>.google.ads.googleads.v26.enums.LiftOutcomeEnum.LiftOutcome search_lift_outcome = 569;</code>
+     * @return int
+     */
+    public function getSearchLiftOutcome()
+    {
+        return $this->search_lift_outcome;
+    }
+
+    /**
+     * The statistical outcome of a Search Lift study query.
+     *
+     * Generated from protobuf field <code>.google.ads.googleads.v26.enums.LiftOutcomeEnum.LiftOutcome search_lift_outcome = 569;</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setSearchLiftOutcome($var)
+    {
+        GPBUtil::checkEnum($var, \Google\Ads\GoogleAds\V26\Enums\LiftOutcomeEnum\LiftOutcome::class);
+        $this->search_lift_outcome = $var;
+
+        return $this;
+    }
+
+    /**
+     * The statistical outcome of a Conversion Lift or A/B + Lift study query.
+     *
+     * Generated from protobuf field <code>.google.ads.googleads.v26.enums.LiftOutcomeEnum.LiftOutcome conversion_lift_outcome = 570;</code>
+     * @return int
+     */
+    public function getConversionLiftOutcome()
+    {
+        return $this->conversion_lift_outcome;
+    }
+
+    /**
+     * The statistical outcome of a Conversion Lift or A/B + Lift study query.
+     *
+     * Generated from protobuf field <code>.google.ads.googleads.v26.enums.LiftOutcomeEnum.LiftOutcome conversion_lift_outcome = 570;</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setConversionLiftOutcome($var)
+    {
+        GPBUtil::checkEnum($var, \Google\Ads\GoogleAds\V26\Enums\LiftOutcomeEnum\LiftOutcome::class);
+        $this->conversion_lift_outcome = $var;
+
+        return $this;
+    }
+
+    /**
+     * The statistical outcome of a Brand Lift study query.
+     *
+     * Generated from protobuf field <code>.google.ads.googleads.v26.enums.LiftOutcomeEnum.LiftOutcome brand_lift_outcome = 571;</code>
+     * @return int
+     */
+    public function getBrandLiftOutcome()
+    {
+        return $this->brand_lift_outcome;
+    }
+
+    /**
+     * The statistical outcome of a Brand Lift study query.
+     *
+     * Generated from protobuf field <code>.google.ads.googleads.v26.enums.LiftOutcomeEnum.LiftOutcome brand_lift_outcome = 571;</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setBrandLiftOutcome($var)
+    {
+        GPBUtil::checkEnum($var, \Google\Ads\GoogleAds\V26\Enums\LiftOutcomeEnum\LiftOutcome::class);
+        $this->brand_lift_outcome = $var;
 
         return $this;
     }
