@@ -16,7 +16,8 @@ use Google\Protobuf\RepeatedField;
 class PlannedProductForecast extends \Google\Protobuf\Internal\Message
 {
     /**
-     * Number of unique people reached that exactly matches the Targeting.
+     * Number of unique people reached at least once that exactly matches the
+     * Targeting.
      * Note that a minimum number of unique people must be reached in order for
      * data to be reported. If the minimum number is not met, the on_target_reach
      * value will be rounded to 0.
@@ -25,8 +26,8 @@ class PlannedProductForecast extends \Google\Protobuf\Internal\Message
      */
     protected $on_target_reach = 0;
     /**
-     * Number of unique people reached. This includes people that may fall
-     * outside the specified Targeting.
+     * Number of unique people reached at least once. This includes people that
+     * may fall outside the specified Targeting.
      * Note that a minimum number of unique people must be reached in order for
      * data to be reported. If the minimum number is not met, the total_reach
      * value will be rounded to 0.
@@ -58,15 +59,21 @@ class PlannedProductForecast extends \Google\Protobuf\Internal\Message
      */
     protected $viewable_impressions = null;
     /**
-     * Number of unique people reached that exactly matches the Targeting
-     * including co-viewers.
+     * Number of unique people reached at least once that exactly matches the
+     * Targeting including co-viewers.
+     * Note that a minimum number of unique people must be reached in order for
+     * data to be reported. If the minimum number is not met, the
+     * on_target_coview_reach value will be rounded to 0.
      *
      * Generated from protobuf field <code>optional int64 on_target_coview_reach = 6;</code>
      */
     protected $on_target_coview_reach = null;
     /**
-     * Number of unique people reached including co-viewers. This includes
-     * people that may fall outside the specified Targeting.
+     * Number of unique people reached at least once including co-viewers. This
+     * includes people that may fall outside the specified Targeting.
+     * Note that a minimum number of unique people must be reached in order for
+     * data to be reported. If the minimum number is not met, the
+     * total_coview_reach value will be rounded to 0.
      *
      * Generated from protobuf field <code>optional int64 total_coview_reach = 7;</code>
      */
@@ -98,7 +105,8 @@ class PlannedProductForecast extends \Google\Protobuf\Internal\Message
     protected $average_frequency = null;
     /**
      * The number of conversions.
-     * This metric is only available for DEMAND_GEN plannable products.
+     * This metric is only available for DEMAND_GEN_MAX_CONVERSIONS, or for
+     * DEMAND_GEN_MAX_CLICKS when PlannedProduct.conversion_rate is set.
      * See https://support.google.com/google-ads/answer/2375431 for
      * more information on conversions.
      *
@@ -132,13 +140,14 @@ class PlannedProductForecast extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type int|string $on_target_reach
-     *           Number of unique people reached that exactly matches the Targeting.
+     *           Number of unique people reached at least once that exactly matches the
+     *           Targeting.
      *           Note that a minimum number of unique people must be reached in order for
      *           data to be reported. If the minimum number is not met, the on_target_reach
      *           value will be rounded to 0.
      *     @type int|string $total_reach
-     *           Number of unique people reached. This includes people that may fall
-     *           outside the specified Targeting.
+     *           Number of unique people reached at least once. This includes people that
+     *           may fall outside the specified Targeting.
      *           Note that a minimum number of unique people must be reached in order for
      *           data to be reported. If the minimum number is not met, the total_reach
      *           value will be rounded to 0.
@@ -154,11 +163,17 @@ class PlannedProductForecast extends \Google\Protobuf\Internal\Message
      *           more information about what makes an ad viewable and how
      *           viewability is measured.
      *     @type int|string $on_target_coview_reach
-     *           Number of unique people reached that exactly matches the Targeting
-     *           including co-viewers.
+     *           Number of unique people reached at least once that exactly matches the
+     *           Targeting including co-viewers.
+     *           Note that a minimum number of unique people must be reached in order for
+     *           data to be reported. If the minimum number is not met, the
+     *           on_target_coview_reach value will be rounded to 0.
      *     @type int|string $total_coview_reach
-     *           Number of unique people reached including co-viewers. This includes
-     *           people that may fall outside the specified Targeting.
+     *           Number of unique people reached at least once including co-viewers. This
+     *           includes people that may fall outside the specified Targeting.
+     *           Note that a minimum number of unique people must be reached in order for
+     *           data to be reported. If the minimum number is not met, the
+     *           total_coview_reach value will be rounded to 0.
      *     @type int|string $on_target_coview_impressions
      *           Number of ad impressions that exactly matches the Targeting including
      *           co-viewers.
@@ -174,7 +189,8 @@ class PlannedProductForecast extends \Google\Protobuf\Internal\Message
      *           information about Target Frequency campaigns.
      *     @type float $conversions
      *           The number of conversions.
-     *           This metric is only available for DEMAND_GEN plannable products.
+     *           This metric is only available for DEMAND_GEN_MAX_CONVERSIONS, or for
+     *           DEMAND_GEN_MAX_CLICKS when PlannedProduct.conversion_rate is set.
      *           See https://support.google.com/google-ads/answer/2375431 for
      *           more information on conversions.
      *     @type int|string $trueview_views
@@ -196,7 +212,8 @@ class PlannedProductForecast extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Number of unique people reached that exactly matches the Targeting.
+     * Number of unique people reached at least once that exactly matches the
+     * Targeting.
      * Note that a minimum number of unique people must be reached in order for
      * data to be reported. If the minimum number is not met, the on_target_reach
      * value will be rounded to 0.
@@ -210,7 +227,8 @@ class PlannedProductForecast extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Number of unique people reached that exactly matches the Targeting.
+     * Number of unique people reached at least once that exactly matches the
+     * Targeting.
      * Note that a minimum number of unique people must be reached in order for
      * data to be reported. If the minimum number is not met, the on_target_reach
      * value will be rounded to 0.
@@ -228,8 +246,8 @@ class PlannedProductForecast extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Number of unique people reached. This includes people that may fall
-     * outside the specified Targeting.
+     * Number of unique people reached at least once. This includes people that
+     * may fall outside the specified Targeting.
      * Note that a minimum number of unique people must be reached in order for
      * data to be reported. If the minimum number is not met, the total_reach
      * value will be rounded to 0.
@@ -243,8 +261,8 @@ class PlannedProductForecast extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Number of unique people reached. This includes people that may fall
-     * outside the specified Targeting.
+     * Number of unique people reached at least once. This includes people that
+     * may fall outside the specified Targeting.
      * Note that a minimum number of unique people must be reached in order for
      * data to be reported. If the minimum number is not met, the total_reach
      * value will be rounded to 0.
@@ -360,8 +378,11 @@ class PlannedProductForecast extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Number of unique people reached that exactly matches the Targeting
-     * including co-viewers.
+     * Number of unique people reached at least once that exactly matches the
+     * Targeting including co-viewers.
+     * Note that a minimum number of unique people must be reached in order for
+     * data to be reported. If the minimum number is not met, the
+     * on_target_coview_reach value will be rounded to 0.
      *
      * Generated from protobuf field <code>optional int64 on_target_coview_reach = 6;</code>
      * @return int|string
@@ -382,8 +403,11 @@ class PlannedProductForecast extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Number of unique people reached that exactly matches the Targeting
-     * including co-viewers.
+     * Number of unique people reached at least once that exactly matches the
+     * Targeting including co-viewers.
+     * Note that a minimum number of unique people must be reached in order for
+     * data to be reported. If the minimum number is not met, the
+     * on_target_coview_reach value will be rounded to 0.
      *
      * Generated from protobuf field <code>optional int64 on_target_coview_reach = 6;</code>
      * @param int|string $var
@@ -398,8 +422,11 @@ class PlannedProductForecast extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Number of unique people reached including co-viewers. This includes
-     * people that may fall outside the specified Targeting.
+     * Number of unique people reached at least once including co-viewers. This
+     * includes people that may fall outside the specified Targeting.
+     * Note that a minimum number of unique people must be reached in order for
+     * data to be reported. If the minimum number is not met, the
+     * total_coview_reach value will be rounded to 0.
      *
      * Generated from protobuf field <code>optional int64 total_coview_reach = 7;</code>
      * @return int|string
@@ -420,8 +447,11 @@ class PlannedProductForecast extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Number of unique people reached including co-viewers. This includes
-     * people that may fall outside the specified Targeting.
+     * Number of unique people reached at least once including co-viewers. This
+     * includes people that may fall outside the specified Targeting.
+     * Note that a minimum number of unique people must be reached in order for
+     * data to be reported. If the minimum number is not met, the
+     * total_coview_reach value will be rounded to 0.
      *
      * Generated from protobuf field <code>optional int64 total_coview_reach = 7;</code>
      * @param int|string $var
@@ -559,7 +589,8 @@ class PlannedProductForecast extends \Google\Protobuf\Internal\Message
 
     /**
      * The number of conversions.
-     * This metric is only available for DEMAND_GEN plannable products.
+     * This metric is only available for DEMAND_GEN_MAX_CONVERSIONS, or for
+     * DEMAND_GEN_MAX_CLICKS when PlannedProduct.conversion_rate is set.
      * See https://support.google.com/google-ads/answer/2375431 for
      * more information on conversions.
      *
@@ -583,7 +614,8 @@ class PlannedProductForecast extends \Google\Protobuf\Internal\Message
 
     /**
      * The number of conversions.
-     * This metric is only available for DEMAND_GEN plannable products.
+     * This metric is only available for DEMAND_GEN_MAX_CONVERSIONS, or for
+     * DEMAND_GEN_MAX_CLICKS when PlannedProduct.conversion_rate is set.
      * See https://support.google.com/google-ads/answer/2375431 for
      * more information on conversions.
      *

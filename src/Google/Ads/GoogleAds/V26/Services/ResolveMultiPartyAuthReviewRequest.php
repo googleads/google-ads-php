@@ -23,8 +23,8 @@ class ResolveMultiPartyAuthReviewRequest extends \Google\Protobuf\Internal\Messa
      */
     protected $customer_id = '';
     /**
-     * Required. The operations to perform. Currently only one operation is
-     * supported.
+     * Required. The operations to perform. There is a limit of 100 operations per
+     * request.
      *
      * Generated from protobuf field <code>repeated .google.ads.googleads.v26.services.ResolveMultiPartyAuthReviewOperation operations = 2 [(.google.api.field_behavior) = REQUIRED];</code>
      */
@@ -33,8 +33,8 @@ class ResolveMultiPartyAuthReviewRequest extends \Google\Protobuf\Internal\Messa
 
     /**
      * @param string                                                                    $customerId Required. The ID of the customer.
-     * @param \Google\Ads\GoogleAds\V26\Services\ResolveMultiPartyAuthReviewOperation[] $operations Required. The operations to perform. Currently only one operation is
-     *                                                                                              supported.
+     * @param \Google\Ads\GoogleAds\V26\Services\ResolveMultiPartyAuthReviewOperation[] $operations Required. The operations to perform. There is a limit of 100 operations per
+     *                                                                                              request.
      *
      * @return \Google\Ads\GoogleAds\V26\Services\ResolveMultiPartyAuthReviewRequest
      *
@@ -55,8 +55,8 @@ class ResolveMultiPartyAuthReviewRequest extends \Google\Protobuf\Internal\Messa
      *     @type string $customer_id
      *           Required. The ID of the customer.
      *     @type \Google\Ads\GoogleAds\V26\Services\ResolveMultiPartyAuthReviewOperation[] $operations
-     *           Required. The operations to perform. Currently only one operation is
-     *           supported.
+     *           Required. The operations to perform. There is a limit of 100 operations per
+     *           request.
      * }
      */
     public function __construct($data = NULL) {
@@ -91,8 +91,8 @@ class ResolveMultiPartyAuthReviewRequest extends \Google\Protobuf\Internal\Messa
     }
 
     /**
-     * Required. The operations to perform. Currently only one operation is
-     * supported.
+     * Required. The operations to perform. There is a limit of 100 operations per
+     * request.
      *
      * Generated from protobuf field <code>repeated .google.ads.googleads.v26.services.ResolveMultiPartyAuthReviewOperation operations = 2 [(.google.api.field_behavior) = REQUIRED];</code>
      * @return RepeatedField<\Google\Ads\GoogleAds\V26\Services\ResolveMultiPartyAuthReviewOperation>
@@ -103,8 +103,8 @@ class ResolveMultiPartyAuthReviewRequest extends \Google\Protobuf\Internal\Messa
     }
 
     /**
-     * Required. The operations to perform. Currently only one operation is
-     * supported.
+     * Required. The operations to perform. There is a limit of 100 operations per
+     * request.
      *
      * Generated from protobuf field <code>repeated .google.ads.googleads.v26.services.ResolveMultiPartyAuthReviewOperation operations = 2 [(.google.api.field_behavior) = REQUIRED];</code>
      * @param \Google\Ads\GoogleAds\V26\Services\ResolveMultiPartyAuthReviewOperation[] $var

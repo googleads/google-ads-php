@@ -1,3 +1,8 @@
+## 35.5.0
+* Added support for Google Ads API v26.3
+* Updated `AddPerformanceMaxCampaign` example to demonstrate setting text guidelines
+* Updated `GetAdGroupBidModifiers` and `AddHotelAdGroupBidModifiers` examples for v26
+
 ## 35.4.0
 * Added support for Google Ads API v26.2
 

@@ -17,8 +17,9 @@ class EffectiveFrequencyLimit extends \Google\Protobuf\Internal\Message
 {
     /**
      * The highest effective frequency value to include in
-     * Forecast.effective_frequency_breakdowns.
-     * This field supports frequencies 1-10, inclusive.
+     * Forecast.effective_frequency_breakdowns. This field supports frequencies
+     * 1-10, inclusive, and is also used as the minimum effective frequency for
+     * the reported reach metrics in Forecast.
      *
      * Generated from protobuf field <code>int32 effective_frequency_breakdown_limit = 1;</code>
      */
@@ -32,8 +33,9 @@ class EffectiveFrequencyLimit extends \Google\Protobuf\Internal\Message
      *
      *     @type int $effective_frequency_breakdown_limit
      *           The highest effective frequency value to include in
-     *           Forecast.effective_frequency_breakdowns.
-     *           This field supports frequencies 1-10, inclusive.
+     *           Forecast.effective_frequency_breakdowns. This field supports frequencies
+     *           1-10, inclusive, and is also used as the minimum effective frequency for
+     *           the reported reach metrics in Forecast.
      * }
      */
     public function __construct($data = NULL) {
@@ -43,8 +45,9 @@ class EffectiveFrequencyLimit extends \Google\Protobuf\Internal\Message
 
     /**
      * The highest effective frequency value to include in
-     * Forecast.effective_frequency_breakdowns.
-     * This field supports frequencies 1-10, inclusive.
+     * Forecast.effective_frequency_breakdowns. This field supports frequencies
+     * 1-10, inclusive, and is also used as the minimum effective frequency for
+     * the reported reach metrics in Forecast.
      *
      * Generated from protobuf field <code>int32 effective_frequency_breakdown_limit = 1;</code>
      * @return int
@@ -56,8 +59,9 @@ class EffectiveFrequencyLimit extends \Google\Protobuf\Internal\Message
 
     /**
      * The highest effective frequency value to include in
-     * Forecast.effective_frequency_breakdowns.
-     * This field supports frequencies 1-10, inclusive.
+     * Forecast.effective_frequency_breakdowns. This field supports frequencies
+     * 1-10, inclusive, and is also used as the minimum effective frequency for
+     * the reported reach metrics in Forecast.
      *
      * Generated from protobuf field <code>int32 effective_frequency_breakdown_limit = 1;</code>
      * @param int $var
