@@ -28,6 +28,7 @@ use Google\Ads\GoogleAds\Lib\OAuth2TokenBuilder;
 use Google\Ads\GoogleAds\Lib\V26\GoogleAdsClient;
 use Google\Ads\GoogleAds\Lib\V26\GoogleAdsClientBuilder;
 use Google\Ads\GoogleAds\Lib\V26\GoogleAdsException;
+use Google\Ads\GoogleAds\Lib\V26\GoogleAdsServerStreamDecorator;
 use Google\Ads\GoogleAds\Util\V26\ResourceNames;
 use Google\Ads\GoogleAds\V26\Common\CallToActionAsset;
 use Google\Ads\GoogleAds\V26\Common\HotelPropertyAsset;
@@ -37,7 +38,6 @@ use Google\Ads\GoogleAds\V26\Common\TextAsset;
 use Google\Ads\GoogleAds\V26\Enums\AdvertisingChannelTypeEnum\AdvertisingChannelType;
 use Google\Ads\GoogleAds\V26\Enums\AssetFieldTypeEnum\AssetFieldType;
 use Google\Ads\GoogleAds\V26\Enums\AssetGroupStatusEnum\AssetGroupStatus;
-use Google\Ads\GoogleAds\V26\Enums\AssetSetTypeEnum\AssetSetType;
 use Google\Ads\GoogleAds\V26\Enums\BudgetDeliveryMethodEnum\BudgetDeliveryMethod;
 use Google\Ads\GoogleAds\V26\Enums\CampaignStatusEnum\CampaignStatus;
 use Google\Ads\GoogleAds\V26\Enums\EuPoliticalAdvertisingStatusEnum\EuPoliticalAdvertisingStatus;
@@ -46,7 +46,6 @@ use Google\Ads\GoogleAds\V26\Errors\GoogleAdsError;
 use Google\Ads\GoogleAds\V26\Resources\Asset;
 use Google\Ads\GoogleAds\V26\Resources\AssetGroup;
 use Google\Ads\GoogleAds\V26\Resources\AssetGroupAsset;
-use Google\Ads\GoogleAds\V26\Resources\AssetSet;
 use Google\Ads\GoogleAds\V26\Resources\AssetSetAsset;
 use Google\Ads\GoogleAds\V26\Resources\Campaign;
 use Google\Ads\GoogleAds\V26\Resources\CampaignBudget;
@@ -54,20 +53,21 @@ use Google\Ads\GoogleAds\V26\Services\AssetGroupAssetOperation;
 use Google\Ads\GoogleAds\V26\Services\AssetGroupOperation;
 use Google\Ads\GoogleAds\V26\Services\AssetOperation;
 use Google\Ads\GoogleAds\V26\Services\AssetSetAssetOperation;
-use Google\Ads\GoogleAds\V26\Services\AssetSetOperation;
 use Google\Ads\GoogleAds\V26\Services\CampaignBudgetOperation;
 use Google\Ads\GoogleAds\V26\Services\CampaignOperation;
+use Google\Ads\GoogleAds\V26\Services\GoogleAdsRow;
 use Google\Ads\GoogleAds\V26\Services\HotelAssetSuggestion;
 use Google\Ads\GoogleAds\V26\Services\HotelImageAsset;
 use Google\Ads\GoogleAds\V26\Services\HotelTextAsset;
-use Google\Ads\GoogleAds\V26\Services\MutateAssetSetsRequest;
 use Google\Ads\GoogleAds\V26\Services\MutateGoogleAdsRequest;
 use Google\Ads\GoogleAds\V26\Services\MutateGoogleAdsResponse;
 use Google\Ads\GoogleAds\V26\Services\MutateOperation;
 use Google\Ads\GoogleAds\V26\Services\MutateOperationResponse;
+use Google\Ads\GoogleAds\V26\Services\SearchGoogleAdsStreamRequest;
 use Google\Ads\GoogleAds\V26\Services\SuggestTravelAssetsRequest;
 use Google\ApiCore\ApiException;
 use Google\ApiCore\Serializer;
+use RuntimeException;
 
 /**
  * This example shows how to create a Performance Max for travel goals campaign. It also uses
@@ -82,6 +82,8 @@ use Google\ApiCore\Serializer;
  * - You must have at least one conversion action in the account. For more about conversion actions,
  * see
  * https://developers.google.com/google-ads/api/docs/conversions/overview#conversion_actions.
+ * - You must have a Hotel Center account linked to your Google Ads account so an enabled
+ * HOTEL_PROPERTY asset set is provisioned automatically.
  *
  * Notes:
  * - This example uses the default customer conversion goals. For an example of setting
@@ -240,16 +242,16 @@ class AddPerformanceMaxForTravelGoalsCampaign
             $hotelAssetSuggestion
         );
 
-        // Creates a hotel property asset set, which will be used later to link with a newly created
-        // campaign.
+        // Retrieves an existing Hotel Center-linked hotel property asset set, which will be used
+        // later to link with a newly created campaign.
         $hotelPropertyAssetSetResourceName =
-            self::createHotelAssetSet($googleAdsClient, $customerId);
-        // Creates a hotel property asset and link it with the previously created hotel property
+            self::getHotelAssetSet($googleAdsClient, $customerId);
+        // Creates a hotel property asset and links it with the retrieved hotel property
         // asset set. This asset will also be linked to an asset group in the later steps.
         // In the real-world scenario, you'd need to create many assets for all your hotel
         // properties. We use one hotel property here for simplicity.
-        // Both asset and asset set need to be created before creating a campaign, so we cannot
-        // bundle them with other mutate operations below.
+        // The hotel asset must be created before creating a campaign, so we cannot
+        // bundle it with other mutate operations below.
         $hotelPropertyAssetResourceName = self::createHotelAsset(
             $googleAdsClient,
             $customerId,
@@ -420,40 +422,58 @@ class AddPerformanceMaxForTravelGoalsCampaign
     }
 
     /**
-     * Creates a hotel property asset set.
+     * Retrieves a Hotel Center-linked hotel property asset set.
+     *
+     * HOTEL_PROPERTY asset sets are automatically provisioned when you link a Hotel Center account
+     * to Google Ads; external callers cannot create them via AssetSetService.MutateAssetSets.
      *
      * @param  GoogleAdsClient $googleAdsClient the Google Ads API client
      * @param  int $customerId the customer ID
-     * @return string the created hotel property asset set resource name
+     * @return string the resource name of an enabled, Hotel Center-linked HOTEL_PROPERTY asset set
      */
-    // [START create_hotel_asset_set]
-    private static function createHotelAssetSet(
+    // [START get_hotel_asset_set]
+    private static function getHotelAssetSet(
         GoogleAdsClient $googleAdsClient,
         int $customerId
     ): string {
-        // Creates an asset set operation for a hotel property asset set.
-        $assetSetOperation = new AssetSetOperation(
-            [
-            // Creates a hotel property asset set.
-            'create' => new AssetSet(
-                [
-                'name' => 'My Hotel propery asset set #' . Helper::getPrintableDatetime(),
-                'type' => AssetSetType::HOTEL_PROPERTY
-                ]
-            )
-            ]
+        $googleAdsServiceClient = $googleAdsClient->getGoogleAdsServiceClient();
+        $query = "SELECT asset_set.resource_name, asset_set.hotel_property_data.hotel_center_id "
+            . "FROM asset_set "
+            . "WHERE asset_set.type = 'HOTEL_PROPERTY' AND asset_set.status = 'ENABLED'";
+
+        /** @var GoogleAdsServerStreamDecorator $stream */
+        $stream = $googleAdsServiceClient->searchStream(
+            SearchGoogleAdsStreamRequest::build($customerId, $query)
         );
 
-        // Issues a mutate request to add a hotel asset set and prints its information.
-        $assetSetServiceClient = $googleAdsClient->getAssetSetServiceClient();
-        $response = $assetSetServiceClient->mutateAssetSets(
-            MutateAssetSetsRequest::build($customerId, [$assetSetOperation])
+        foreach ($stream->iterateAllElements() as $googleAdsRow) {
+            /** @var GoogleAdsRow $googleAdsRow */
+            $assetSet = $googleAdsRow->getAssetSet();
+            if (
+                $assetSet->hasHotelPropertyData()
+                && $assetSet->getHotelPropertyData()->getHotelCenterId() > 0
+            ) {
+                $assetSetResourceName = $assetSet->getResourceName();
+                printf(
+                    "Found a Hotel Center-linked hotel property asset set with resource name: "
+                    . "'%s'.%s",
+                    $assetSetResourceName,
+                    PHP_EOL
+                );
+                return $assetSetResourceName;
+            }
+        }
+
+        throw new RuntimeException(
+            sprintf(
+                "No enabled HOTEL_PROPERTY asset set linked to a Hotel Center account was found "
+                . "for customer ID '%d'. Link a Hotel Center account to Google Ads before creating "
+                . "a Performance Max for travel goals campaign.",
+                $customerId
+            )
         );
-        $assetSetResourceName = $response->getResults()[0]->getResourceName();
-        printf("Created an asset set with resource name: '%s'.%s", $assetSetResourceName, PHP_EOL);
-        return $assetSetResourceName;
     }
-    // [END create_hotel_asset_set]
+    // [END get_hotel_asset_set]
 
     /**
      * Creates a hotel property asset using the specified place ID. The place ID must belong to
