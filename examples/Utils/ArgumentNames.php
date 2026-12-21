@@ -53,6 +53,8 @@ final class ArgumentNames
     public const CARRIER_COUNTRY_CODE = 'carrierCountryCode';
     public const CHAIN_ID = 'chainId';
     public const CHECK_IN_DAY_CRITERION_ID = 'checkInDayCriterionId';
+    public const CONFIGURE_LOYALTY_GOAL = 'configureLoyaltyGoal';
+    public const CONFIGURE_RETENTION_GOAL = 'configureRetentionGoal';
     public const CONVERSION_ACTION_ID = 'conversionActionId';
     public const CONVERSION_ACTION_IDS = 'conversionActionIds';
     public const CONVERSION_CUSTOM_VARIABLE_ID = 'conversionCustomVariableId';
@@ -168,6 +170,10 @@ final class ArgumentNames
         self::CARRIER_COUNTRY_CODE => 'The carrier country code',
         self::CHAIN_ID => 'The retail chain ID',
         self::CHECK_IN_DAY_CRITERION_ID => 'The hotel check-in day criterion ID',
+        self::CONFIGURE_LOYALTY_GOAL =>
+            'Whether to also configure a Loyalty Retention goal and campaign config',
+        self::CONFIGURE_RETENTION_GOAL =>
+            'Whether to also configure a Customer Retention goal and campaign config',
         self::CONVERSION_ACTION_ID => 'The conversion action ID',
         self::CONVERSION_ACTION_IDS => 'The conversion action IDs',
         self::CONVERSION_CUSTOM_VARIABLE_ID => 'The conversion custom variable ID',

@@ -51,14 +51,26 @@ use Google\ApiCore\ApiException;
  * Customer Retention, and Loyalty Retention) using GoalService and attaches campaign-level
  * configurations using CampaignGoalConfigService.
  *
- * Note: If your account uses cross-account conversion tracking, configure account-level Goal
- * resources in the conversion manager account while keeping CampaignGoalConfig resources in the
- * client advertising account.
+ * Prerequisites:
+ * - An account can have at most one Goal per lifecycle goal type, and GoalService does not
+ *   support removing goals. Re-running creation on an account that already has a goal of that
+ *   type fails with GoalError::*_GOAL_ALREADY_EXISTS; query existing goals with GoogleAdsService
+ *   and update them instead.
+ * - Pass a Performance Max or Shopping campaign ID when enabling --configureRetentionGoal or
+ *   --configureLoyaltyGoal. Loyalty member benefits in PLAs are not supported on Search
+ *   campaigns, and Customer Retention requires Customer Match user list eligibility.
+ * - If your account uses cross-account conversion tracking, configure account-level Goal
+ *   resources in the conversion manager account while keeping CampaignGoalConfig resources in the
+ *   client advertising account. This example uses a single --customerId for both services.
  */
 class ConfigureCustomerLifecycleGoals
 {
     private const CUSTOMER_ID = 'INSERT_CUSTOMER_ID_HERE';
     private const CAMPAIGN_ID = 'INSERT_CAMPAIGN_ID_HERE';
+    // Optional: Whether to also configure a Customer Retention goal and campaign config.
+    private const CONFIGURE_RETENTION_GOAL = false;
+    // Optional: Whether to also configure a Loyalty Retention goal and campaign config.
+    private const CONFIGURE_LOYALTY_GOAL = false;
 
     public static function main()
     {
@@ -67,7 +79,9 @@ class ConfigureCustomerLifecycleGoals
         $options = (new ArgumentParser())->parseCommandArguments(
             [
                 ArgumentNames::CUSTOMER_ID => GetOpt::REQUIRED_ARGUMENT,
-                ArgumentNames::CAMPAIGN_ID => GetOpt::REQUIRED_ARGUMENT
+                ArgumentNames::CAMPAIGN_ID => GetOpt::REQUIRED_ARGUMENT,
+                ArgumentNames::CONFIGURE_RETENTION_GOAL => GetOpt::OPTIONAL_ARGUMENT,
+                ArgumentNames::CONFIGURE_LOYALTY_GOAL => GetOpt::OPTIONAL_ARGUMENT
             ]
         );
 
@@ -85,7 +99,17 @@ class ConfigureCustomerLifecycleGoals
             self::runExample(
                 $googleAdsClient,
                 $options[ArgumentNames::CUSTOMER_ID] ?: self::CUSTOMER_ID,
-                $options[ArgumentNames::CAMPAIGN_ID] ?: self::CAMPAIGN_ID
+                $options[ArgumentNames::CAMPAIGN_ID] ?: self::CAMPAIGN_ID,
+                filter_var(
+                    $options[ArgumentNames::CONFIGURE_RETENTION_GOAL]
+                        ?? self::CONFIGURE_RETENTION_GOAL,
+                    FILTER_VALIDATE_BOOLEAN
+                ),
+                filter_var(
+                    $options[ArgumentNames::CONFIGURE_LOYALTY_GOAL]
+                        ?? self::CONFIGURE_LOYALTY_GOAL,
+                    FILTER_VALIDATE_BOOLEAN
+                )
             );
         } catch (GoogleAdsException $googleAdsException) {
             printf(
@@ -132,6 +156,10 @@ class ConfigureCustomerLifecycleGoals
     ) {
         $campaignResourceName = ResourceNames::forCampaign($customerId, $campaignId);
 
+        // Note: Each helper below instantiates its service client and sends a single operation so
+        // the [START]/[END] snippets remain self-contained. In production code, reuse
+        // GoalServiceClient and CampaignGoalConfigServiceClient instances across calls and batch
+        // independent operations into a single mutate request.
         $ncaGoalResourceName = self::createNcaGoal($googleAdsClient, $customerId);
         self::updateNcaGoal($googleAdsClient, $customerId, $ncaGoalResourceName);
         self::createCampaignNcaConfig(
@@ -271,6 +299,7 @@ class ConfigureCustomerLifecycleGoals
                         'value_settings' => new CustomerLifecycleOptimizationValueSettings(
                             [
                                 'additional_value' => 50.0,
+                                // High lifetime value must be greater than additional_value.
                                 'additional_high_lifetime_value' => 100.0
                             ]
                         )
@@ -357,7 +386,8 @@ class ConfigureCustomerLifecycleGoals
                         [
                             // Set the target option to target both new and existing customers.
                             'target_option' => CustomerLifecycleOptimizationMode::TARGET_ALL,
-                            // Optionally override value settings.
+                            // Optionally override value settings. Set only additional_value so
+                            // this configuration works across all eligible campaign types.
                             'value_settings_override' =>
                                 new CustomerLifecycleOptimizationValueSettings(
                                     [
@@ -405,8 +435,10 @@ class ConfigureCustomerLifecycleGoals
                 'goal' => $goalResourceName,
                 'campaign_retention_settings' => new CampaignRetentionGoalSettings(
                     [
-                        // To bid only for existing or lapsed customers, set TARGET_SPECIFIC
-                        // instead.
+                        // Defaults to TARGET_ALL. Setting TARGET_SPECIFIC (retention-only mode)
+                        // requires allowlist access, disallows value overrides, and cannot be
+                        // combined with NCA or Loyalty Retention value configs on the same
+                        // campaign.
                         'target_option' => CustomerLifecycleOptimizationMode::TARGET_ALL
                     ]
                 )
@@ -451,6 +483,8 @@ class ConfigureCustomerLifecycleGoals
                     new CampaignLoyaltyRetentionGoalSettings(
                         [
                             // Enable bid adjustments and targeted loyalty benefits in PLAs.
+                            // Note: show_targeted_loyalty_member_benefits_in_pla is supported for
+                            // Performance Max and Shopping campaigns, not Search campaigns.
                             'enable_bid_adjustments_for_loyalty_members' => true,
                             'show_targeted_loyalty_member_benefits_in_pla' => true
                         ]
