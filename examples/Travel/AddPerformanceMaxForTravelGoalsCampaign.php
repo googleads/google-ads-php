@@ -98,6 +98,9 @@ class AddPerformanceMaxForTravelGoalsCampaign
     // See https://developers.google.com/places/web-service/place-id to learn more.
     // The provided place ID must belong to a hotel property.
     private const PLACE_ID = 'INSERT_PLACE_ID_HERE';
+    // Specify your Hotel Center account ID below. You can see how to find the account ID in the
+    // Hotel Center at: https://support.google.com/hotelprices/answer/6399770.
+    private const HOTEL_CENTER_ACCOUNT_ID = 'INSERT_HOTEL_CENTER_ACCOUNT_ID_HERE';
 
     // Minimum requirements of assets required in a Performance Max asset group.
     // See https://developers.google.com/google-ads/api/docs/performance-max/assets for details.
@@ -155,7 +158,8 @@ class AddPerformanceMaxForTravelGoalsCampaign
         $options = (new ArgumentParser())->parseCommandArguments(
             [
             ArgumentNames::CUSTOMER_ID => GetOpt::REQUIRED_ARGUMENT,
-            ArgumentNames::PLACE_ID => GetOpt::REQUIRED_ARGUMENT
+            ArgumentNames::PLACE_ID => GetOpt::REQUIRED_ARGUMENT,
+            ArgumentNames::HOTEL_CENTER_ACCOUNT_ID => GetOpt::REQUIRED_ARGUMENT
             ]
         );
 
@@ -173,7 +177,8 @@ class AddPerformanceMaxForTravelGoalsCampaign
             self::runExample(
                 $googleAdsClient,
                 $options[ArgumentNames::CUSTOMER_ID] ?: self::CUSTOMER_ID,
-                $options[ArgumentNames::PLACE_ID] ?: self::PLACE_ID
+                $options[ArgumentNames::PLACE_ID] ?: self::PLACE_ID,
+                $options[ArgumentNames::HOTEL_CENTER_ACCOUNT_ID] ?: self::HOTEL_CENTER_ACCOUNT_ID
             );
         } catch (GoogleAdsException $googleAdsException) {
             printf(
@@ -207,20 +212,23 @@ class AddPerformanceMaxForTravelGoalsCampaign
     /**
      * Runs the example.
      *
-     * @param GoogleAdsClient $googleAdsClient the Google Ads API client
-     * @param int             $customerId      the customer ID
-     * @param string          $placeId         the place ID for a hotel property asset
+     * @param GoogleAdsClient $googleAdsClient      the Google Ads API client
+     * @param int             $customerId           the customer ID
+     * @param string          $placeId              the place ID for a hotel property asset
+     * @param int             $hotelCenterAccountId the Hotel Center account ID linked to the
+     *     Google Ads account
      */
     public static function runExample(
         GoogleAdsClient $googleAdsClient,
         int $customerId,
-        string $placeId
+        string $placeId,
+        int $hotelCenterAccountId
     ) {
         // Retrieves an existing Hotel Center-linked hotel property asset set first so missing
         // prerequisites fail before creating any assets. This asset set will be linked with the
         // newly created campaign.
         $hotelPropertyAssetSetResourceName =
-            self::getHotelAssetSet($googleAdsClient, $customerId);
+            self::getHotelAssetSet($googleAdsClient, $customerId, $hotelCenterAccountId);
 
         // Gets hotel asset suggestion using the TravelAssetSuggestionService.
         $hotelAssetSuggestion =
@@ -430,30 +438,36 @@ class AddPerformanceMaxForTravelGoalsCampaign
     }
 
     /**
-     * Retrieves a Hotel Center-linked hotel property asset set.
+     * Retrieves the Hotel Center-linked hotel property asset set.
      *
      * HOTEL_PROPERTY asset sets are automatically provisioned when you link a Hotel Center account
      * to Google Ads; external callers cannot create them via AssetSetService.MutateAssetSets.
      *
      * @param  GoogleAdsClient $googleAdsClient the Google Ads API client
      * @param  int $customerId the customer ID
-     * @return string the resource name of an enabled, Hotel Center-linked HOTEL_PROPERTY asset set
-     * @throws RuntimeException if no enabled, Hotel Center-linked HOTEL_PROPERTY asset set is
-     *     found
+     * @param  int $hotelCenterAccountId the Hotel Center account ID linked to the Google Ads
+     *     account
+     * @return string the resource name of the enabled HOTEL_PROPERTY asset set linked to the
+     *     specified Hotel Center account
+     * @throws RuntimeException if no enabled HOTEL_PROPERTY asset set linked to the specified
+     *     Hotel Center account is found
      */
     // [START get_hotel_asset_set]
     private static function getHotelAssetSet(
         GoogleAdsClient $googleAdsClient,
-        int $customerId
+        int $customerId,
+        int $hotelCenterAccountId
     ): string {
         $googleAdsServiceClient = $googleAdsClient->getGoogleAdsServiceClient();
-        $query = "SELECT asset_set.resource_name, asset_set.hotel_property_data.hotel_center_id "
+        $query = sprintf(
+            "SELECT asset_set.resource_name "
             . "FROM asset_set "
             . "WHERE asset_set.type = 'HOTEL_PROPERTY' "
             . "AND asset_set.status = 'ENABLED' "
-            . "AND asset_set.hotel_property_data.hotel_center_id > 0 "
-            . "ORDER BY asset_set.id "
-            . "LIMIT 1";
+            . "AND asset_set.hotel_property_data.hotel_center_id = %d "
+            . "LIMIT 1",
+            $hotelCenterAccountId
+        );
 
         $response = $googleAdsServiceClient->search(
             SearchGoogleAdsRequest::build($customerId, $query)
@@ -465,10 +479,12 @@ class AddPerformanceMaxForTravelGoalsCampaign
         if ($assetSet === null) {
             throw new RuntimeException(
                 sprintf(
-                    "No enabled HOTEL_PROPERTY asset set linked to a Hotel Center account was "
-                    . "found for customer ID '%d'. Link a Hotel Center account to Google Ads "
-                    . "before creating a Performance Max for travel goals campaign.",
-                    $customerId
+                    "No enabled HOTEL_PROPERTY asset set linked to Hotel Center account ID %d "
+                    . "was found for customer ID '%d'. Link Hotel Center account %d to Google "
+                    . "Ads before creating a Performance Max for travel goals campaign.",
+                    $hotelCenterAccountId,
+                    $customerId,
+                    $hotelCenterAccountId
                 )
             );
         }
@@ -476,9 +492,9 @@ class AddPerformanceMaxForTravelGoalsCampaign
         $assetSetResourceName = $assetSet->getResourceName();
         printf(
             "Found a Hotel Center-linked hotel property asset set with resource name '%s' "
-            . "and Hotel Center ID %d.%s",
+            . "(Hotel Center account ID: %d).%s",
             $assetSetResourceName,
-            $assetSet->getHotelPropertyData()->getHotelCenterId(),
+            $hotelCenterAccountId,
             PHP_EOL
         );
         return $assetSetResourceName;
